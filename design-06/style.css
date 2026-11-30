@@ -1,0 +1,175 @@
+:root{--teal:#0f6b74;--teal2:#17818c;--dark:#0a3d44;--deep:#07333a;--light:#dff2f1;--pale:#eef8f7;--gold:#c49a1f;--gold2:#e8c96a;--ink:#10262a;--muted:#4a5d60;--line:#cfe6e4;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.narrow{max-width:895px;margin:0 auto}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(7,51,58,.12)}
+.header-in{display:flex;align-items:stretch;gap:18px;padding:0;min-height:62px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--dark);min-width:0;flex-shrink:1;padding:3px 0}
+/* V6-Home-R2-02: source lockup = large bare calligraphy (~55px) + "Qadar-e-Rizq" in bold teal sans, no black serif caps */
+.brand img{height:56px;width:auto;object-fit:contain;flex:none}
+.brand b{font-size:22px;color:var(--teal);letter-spacing:0;white-space:nowrap}
+.brand small{display:block;font-size:12px;color:var(--ink);text-transform:none;letter-spacing:0;white-space:nowrap}
+.main-nav{margin-left:auto;display:flex;align-items:stretch;gap:17px;flex:none}
+.main-nav a{color:var(--ink);font-weight:600;font-size:15px;padding:6px 2px;white-space:nowrap;display:flex;align-items:center}
+.main-nav a.active{color:var(--teal);border-bottom:3px solid var(--teal)}
+.main-nav a.tab-active{background:var(--light);align-self:stretch;display:flex;align-items:center;padding:0 14px;border-bottom:3px solid var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff!important;padding:11px 22px;border-radius:999px;font-weight:700;border:2px solid var(--teal);cursor:pointer}
+.main-nav .btn{padding:11px 26px;min-width:118px;text-align:center;align-self:center;justify-content:center}
+.btn.light{background:var(--light);color:var(--teal)!important;border-color:var(--light)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.outline{background:transparent;color:#fff!important;border-color:#fff}
+.nav-toggle{display:none;margin-left:auto;align-self:center;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;flex:none}
+/* numbered grid sections - signature of Design 06 */
+.num-section{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:10px 0 2px}
+.num-rail{border-right:2px solid var(--teal);padding-right:16px;text-align:left}
+.num-rail .no{font-size:24px;font-weight:800;color:var(--gold);white-space:nowrap}
+.num-rail .vert{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;letter-spacing:2px;color:var(--dark);font-size:15px;margin-top:8px;text-transform:uppercase;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero-grid h1{font-size:31px;line-height:1.12;color:var(--dark)}
+.hero-grid h1 .gold{color:var(--gold)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.photo-slot{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;border-radius:22px 22px 22px 4px;padding:22px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;position:relative}
+.photo-slot svg{width:74px;height:74px}
+.photo-slot span{font-size:13px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+/* V6-Home-R1-01: cutout frame - asymmetric rounded corners, thick teal frame
+   wrapping the bottom-left corner, gold offset behind the top-right */
+.framed{position:relative;margin:8px 10px 10px 12px}
+.framed:before{content:"";position:absolute;top:-14px;right:-14px;width:62%;height:58%;background:var(--gold2);border-radius:0 26px 0 0;z-index:0}
+.framed:after{content:"";position:absolute;left:-16px;bottom:-16px;width:58%;height:62%;background:var(--teal);border-radius:0 0 0 84px;z-index:0}
+/* V6-Home-R2-01: hero slot back to the source's ~190px (was ~290px rendered) */
+.framed .photo-slot{border:7px solid var(--teal);border-radius:78px 20px 78px 20px;min-height:166px;z-index:1;padding:10px}
+.framed .photo-slot svg{width:96px;height:52px}
+.framed .photo-slot span{font-size:11px;padding:4px 10px}
+/* V6-Home-R1-02: compact stat row, ~90px tall like the source */
+.stat-row{display:flex;gap:0;flex-wrap:wrap;margin-top:12px}
+.stat-cell{flex:1;min-width:170px;padding:8px 14px;border-left:3px solid var(--gold)}
+.stat-cell p{font-weight:700;color:var(--teal);font-size:12.5px;line-height:1.3}
+.stat-cell small{display:block;margin-top:3px;font-size:13px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.work-card{display:grid;grid-template-columns:.7fr 1.3fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.work-card .photo-slot{border-radius:0;min-height:112px;padding:10px}
+.work-card .photo-slot svg{width:44px;height:44px}
+.work-card .photo-slot span{font-size:11px;padding:3px 8px}
+.work-card .wc-body{padding:8px 12px}
+.wc-body p{font-size:12.5px;line-height:1.35}
+.tag{display:inline-block;background:var(--light);color:var(--teal);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.wc-body h3{margin:5px 0;color:var(--dark);font-size:15.5px}
+.readmore{font-weight:700}
+/* page banner */
+/* V6-Work-R2-01: banner compressed toward the source's ~165px total */
+.banner{background:linear-gradient(180deg,#bfe6e3,var(--pale));text-align:center;padding:15px 20px;position:relative;overflow:hidden}
+.banner h1{font-size:33px;color:var(--dark);text-transform:uppercase;letter-spacing:1px}
+.banner .crumb{font-size:14px;margin-bottom:6px}
+.banner p{max-width:680px;margin:6px auto 0}
+/* wave band - Gallery picture: subtle contour lines at the left and right edges only (V6-Gallery-R1-02) */
+/* V6-Gallery-R2-02: contour waves confined to the banner's top corners only, not its full height */
+.wave-band{position:absolute;top:0;left:0;right:0;height:46%;pointer-events:none;opacity:.4;overflow:hidden}
+.wave-band svg{width:100%;height:100%}
+/* about */
+.timeline{display:grid;grid-template-columns:130px 1fr;gap:30px;padding:18px 0}
+.tl-rail{border-right:3px solid var(--teal2);position:relative;padding-right:14px}
+.tl-rail .big{writing-mode:vertical-rl;transform:rotate(180deg);font-size:52px;font-weight:900;color:var(--teal);letter-spacing:2px}
+.tl-rail .mid{writing-mode:vertical-rl;transform:rotate(180deg);font-size:30px;font-weight:800;color:#8a9a9c;letter-spacing:2px;margin-top:18px}
+.tl-dot{width:20px;height:20px;background:#7fc6c9;border-radius:50%;border:3px solid var(--teal);margin:14px 0 14px auto}
+.about-lead h2{font-size:34px;color:#111}
+/* V6-About-R1-02/-03: chairman row aligned to the heading row, portrait ~110px, serving slot ~190px */
+.chair{display:grid;grid-template-columns:140px 1fr 1.1fr;gap:24px;align-items:start;margin-top:18px}
+.chair-photo{width:110px;height:110px;border-radius:50%;background:var(--light);border:4px solid var(--teal);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;color:var(--teal);font-weight:700;margin:0 auto}
+.chair .photo-slot{min-height:190px;padding:16px}
+.chair .photo-slot svg{width:110px;height:76px}
+/* V6-About-R2-01: impact cards compressed so their bottoms land inside the fold */
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 22px}
+.impact-card{background:var(--teal);color:#fff;border-radius:12px;padding:12px 14px;text-align:center}
+.impact-card p.big{font-size:14.5px;font-weight:800;color:var(--gold2);line-height:1.3}
+/* initiatives - centred ~855px column (V6-Work-R1-02) */
+/* V6-Work-R2-01: initiative cards compressed toward the source's ~145px each */
+.init-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.init-card{background:var(--dark);color:#eaf6f5;border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
+.init-card h3{color:var(--gold2);text-transform:uppercase;line-height:1.25;margin-bottom:6px;font-size:16px}
+.init-card p{font-size:13.5px;line-height:1.4}
+.init-card svg{width:140px;height:96px}
+.learnmore{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;margin-top:6px}
+.circle-arrow{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--dark);font-size:15px;font-weight:900;line-height:1;flex:none}
+.cta-band{background:linear-gradient(90deg,var(--teal2),#a9d8d2);color:#fff;text-align:center;padding:15px 20px;border-radius:12px;margin:4px 0 20px}
+.cta-band h2{text-transform:uppercase;margin-bottom:10px}
+/* donate - narrow centred pair ~905px (V6-Donate-R1-02) */
+.donate-wrap{position:relative;max-width:945px;margin:0 auto}
+.donate-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;padding:20px 0 24px;align-items:start;position:relative;z-index:1}
+.donate-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(7,51,58,.12);padding:18px;text-align:center;position:relative}
+.donate-card h2{margin-bottom:10px}
+/* V6-Donate-R2-01/-02 REGRESSION FIX: both side illustrations sit BEHIND the cards
+   (z-index:0, cards' grid is z-index:1) and are placed in the clear space beside /
+   between the cards, so they can never cover any heading or body text:
+   - left wheat: its pale oval (svg x 2..102 of 118) sits at wrap x -98..+2, fully
+     visible to the LEFT of the left card, only its last 2px tucked behind the card edge.
+   - right serving scene: spans the inter-card gap; the parts under either card are
+     hidden behind the cards' own backgrounds, only the gap sliver peeks out, as in the source. */
+.side-art{position:absolute;z-index:0;pointer-events:none}
+.side-art.left{left:-100px;top:104px;width:118px;height:170px}
+.side-art.right{left:402px;top:128px;width:110px;height:138px;z-index:0}
+@media(max-width:1150px){.side-art.left{display:none}}
+/* V6-Donate-R2-03: bank card/rows compressed so the footer lands inside the fold */
+.bank-card{background:var(--teal);color:#fff;border-radius:16px;padding:18px 20px;border:2px solid var(--gold)}
+.bank-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bank-head h2{margin:0;flex:1;text-align:left}
+.bank-head .check-ic{width:34px;height:34px;flex:none}
+.bank-head .bank-ic{width:38px;height:30px;flex:none}
+.bank-row{display:flex;align-items:center;gap:12px;background:#eafaf7;color:var(--dark);border-radius:10px;padding:8px 12px;margin-bottom:8px;text-align:left}
+.bank-row:first-of-type{background:#f3dfae}
+.bank-row b{white-space:nowrap}
+.bank-row span{font-size:13.5px;flex:1;line-height:1.35}
+.copy-btn{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:var(--teal);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:6px}
+.copy-btn svg{width:18px;height:18px}
+.copy-btn.copied{background:var(--gold)}
+.wheat{color:var(--gold)}
+/* gallery - exactly 6 columns x 2 rows of small slots (V6-Gallery-R1-01) */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:2}
+.filter-btn{border:2px solid var(--teal);background:#fff;color:var(--teal);padding:6px 15px;border-radius:8px;font-weight:700;cursor:pointer}
+.filter-btn.active{background:var(--teal);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px 0 10px}
+.g-item .photo-slot{border-radius:8px;min-height:96px;padding:8px;gap:5px}
+.g-item .photo-slot svg{width:40px;height:40px}
+.g-item .photo-slot span{font-size:8.5px;padding:3px 6px;line-height:1.25}
+.g-item figcaption{font-weight:600;padding:6px 2px;font-size:11.5px;line-height:1.3}
+.g-item.hidden{display:none}
+/* V6-Gallery-R2-01: Load More pill PLUS the source's pagination row (1 2 3 ... 8 Next) beside it */
+.loadmore{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:18px}
+.pagination{display:flex;align-items:center;gap:14px}
+.pagination a{color:var(--ink);font-weight:600;font-size:15px}
+.pagination a.active{color:var(--teal);border-bottom:3px solid var(--teal);padding:0 5px}
+.pagination span{color:var(--muted)}
+.support-band{background:var(--dark);color:#fff;text-align:center;padding:16px}
+.support-band .btn{margin-left:12px;padding:9px 18px}
+/* contact - narrow centred column ~840px (V6-Contact-R1-03) */
+.contact-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;padding:30px 0 44px;align-items:start;max-width:880px;margin:0 auto}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(7,51,58,.10);padding:24px 26px}
+.form-card h2{border-left:4px solid var(--teal);padding-left:12px;margin-bottom:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input,textarea{width:100%;border:1.5px solid #9fc6c2;border-radius:8px;padding:11px;font:inherit;margin-bottom:14px}
+.form-card .btn{width:100%;border-radius:999px;padding:13px}
+.form-msg{display:none;background:var(--light);border:1px solid var(--teal);padding:12px;border-radius:8px;margin-top:14px}
+.form-msg.show{display:block}
+.info-card{background:var(--teal2);color:#fff;border-radius:14px;padding:22px}
+.info-card h2{margin-bottom:14px;font-size:21px}
+/* V6-Contact-R1-01: white icon rows */
+.info-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:13px;font-size:14.5px}
+.info-row .ic{flex:none;width:24px;height:24px;margin-top:1px}
+.info-row .ic svg{width:24px;height:24px}
+.map-slot{background:#a9d8d2;border-radius:10px;color:var(--dark);padding:8px;text-align:center;margin-top:12px}
+.map-slot svg{width:100%;height:auto;display:block}
+/* footer */
+.site-footer{background:var(--deep);color:#d9eeee;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:26px;padding:14px 0 8px}
+.site-footer h3,.site-footer h4{color:#fff;margin-bottom:8px}
+.site-footer a{color:#d9eeee;display:block;margin-bottom:4px}
+.footer-brand img{height:44px;width:auto;object-fit:contain}
+.copyright{border-top:1px solid rgba(255,255,255,.25);text-align:center;padding:8px;font-size:13px}
+.credit{color:var(--gold2);font-weight:700}
+section{padding:6px 0}
+h2.sec{color:var(--dark);margin-bottom:10px}
+@media(max-width:900px){.hero-grid,.work-grid,.init-grid,.donate-grid,.contact-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(3,1fr)}.impact-grid{grid-template-columns:1fr 1fr}.chair{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.work-card{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:70px 1fr}.tl-rail .big{font-size:34px}.side-art{display:none}.brand b{font-size:17px}}
+@media(max-width:640px){.main-nav{display:none;flex-direction:column;align-items:flex-start;background:#fff;position:absolute;top:76px;left:0;right:0;padding:18px;box-shadow:0 12px 20px rgba(0,0,0,.15)}.main-nav.open{display:flex}.main-nav a.tab-active{align-self:flex-start;padding:8px 14px}.nav-toggle{display:block}.header-in{gap:10px}.brand{gap:8px}.brand img{height:48px}.brand b{font-size:16px}.brand small{font-size:10.5px}.num-section{grid-template-columns:52px 1fr;gap:12px}.num-rail{padding-right:8px}.num-rail .no{font-size:21px}.num-rail .vert{font-size:14px}.hero-grid h1{font-size:29px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.impact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.init-card{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.banner h1{font-size:28px}.framed{margin:10px 8px 12px 12px}}

@@ -1,0 +1,259 @@
+/* Design 07 - Brick and Wheat - R1 fix: source proportions, filled flat artwork */
+:root{--cream:#fffaf0;--cream2:#fdf3dd;--sand:#f5e6c4;--brick:#8a3418;--terra:#9a4526;--brick2:#a5502f;--dark:#431c0a;--brown:#5a2410;--gold:#d9a441;--gold-d:#b57e2a;--gold-l:#eccd8a;--ink:#2e1a10;--muted:#6b4a35;--line:#c98a5e;--card:#fffdf7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.5}
+img{max-width:100%}
+a{color:var(--brick)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--dark);line-height:1.15}
+.section{padding:20px 0}
+.center{text-align:center}
+/* Header - large bare calligraphy logo, faint wheat stalks in both top corners */
+.site-header{background:var(--cream);border-bottom:3px solid var(--sand);position:sticky;top:0;z-index:50;overflow:hidden}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:3px 0;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:78px;width:auto;object-fit:contain;border-radius:0;background:transparent}
+.brand-name{font-size:1.6rem;font-weight:700;color:var(--brown);letter-spacing:.2px}
+.brand-sub{font-family:Arial,sans-serif;font-size:.82rem;color:var(--ink)}
+.main-nav{display:flex;gap:26px;align-items:center;font-family:Arial,sans-serif}
+.main-nav a{text-decoration:none;color:var(--ink);font-size:1rem;padding:6px 2px}
+.main-nav a.active{color:var(--brick);font-weight:700;border-bottom:3px solid var(--brick)}
+.main-nav a.nav-donate{background:var(--brick);color:#fff;padding:9px 20px;border-radius:6px;font-weight:700}
+.nav-toggle{display:none;background:var(--brick);color:#fff;border:0;border-radius:6px;padding:9px 14px;font-size:1rem;cursor:pointer}
+.hdr-stalk{position:absolute;top:-8px;width:128px;height:148px;opacity:.5;z-index:1;pointer-events:none}
+.hdr-stalk svg{width:100%;height:100%}
+.hdr-stalk.left{left:0}
+.hdr-stalk.right{right:0;transform:scaleX(-1)}
+/* Bold double wheat-sheaf divider */
+.wheat-divider{display:flex;align-items:center;justify-content:center;color:var(--gold-d);margin:8px auto 2px}
+.wheat-divider svg{width:290px;height:38px}
+/* Brick pattern + stepped broken cutouts */
+.brick-pattern{background-color:#a5502f;background-image:linear-gradient(#8a3a1e 2px,transparent 2px),linear-gradient(90deg,#8a3a1e 2px,transparent 2px),linear-gradient(90deg,transparent 48px,#8a3a1e 48px,#8a3a1e 50px,transparent 50px);background-size:50px 26px,50px 26px,100px 52px}
+.brick-cutout{position:absolute;width:158px;height:66px;opacity:.95;z-index:1}
+.brick-cutout.left{left:0;top:0;clip-path:polygon(0 0,100% 0,100% 26%,76% 26%,76% 52%,50% 52%,50% 78%,24% 78%,24% 100%,0 100%)}
+.brick-cutout.right{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%,76% 100%,76% 78%,50% 78%,50% 52%,24% 52%,24% 26%,0 26%)}
+.brick-stack{position:absolute;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(90,36,16,.35),0 2px 5px rgba(67,28,10,.25);background-color:#b05a34;background-image:linear-gradient(rgba(255,214,170,.20),rgba(90,36,16,.14)),linear-gradient(#7c2f14 2px,transparent 2px),linear-gradient(90deg,#7c2f14 2px,transparent 2px),linear-gradient(90deg,#7c2f14 2px,transparent 2px);background-size:100% 100%,52px 24px,52px 48px,52px 48px;background-position:0 0,0 0,0 0,26px 24px;opacity:.98;z-index:1}
+/* Hero bands */
+.hero-band{position:relative;overflow:hidden;background:var(--cream2);text-align:center;padding:20px 20px 16px}
+.hero-band h1{font-size:2.3rem;text-transform:uppercase;letter-spacing:1px;position:relative;z-index:2}
+.hero-band .sub{font-family:Arial,sans-serif;margin-top:8px;font-size:1.02rem;position:relative;z-index:2}
+.band-top{height:12px}
+.band-stalk{position:absolute;bottom:-10px;width:172px;height:196px;z-index:1;pointer-events:none}
+.band-stalk svg{width:100%;height:100%}
+.band-stalk.left{left:16px}
+.band-stalk.right{right:16px;transform:scaleX(-1)}
+.band-wheat-faint{position:absolute;top:6px;width:90px;height:104px;opacity:.16;z-index:0;pointer-events:none}
+.band-wheat-faint svg{width:100%;height:100%}
+/* Home mission hero - mid-terracotta, elongated gold grain clusters */
+.mission-hero{background:var(--terra);color:#fff}
+.mission-inner{border:1.5px solid rgba(236,205,138,.8);margin:12px;padding:24px 30px 20px;text-align:center;position:relative}
+.mission-inner h1{color:#fff;font-size:2.15rem;max-width:880px;margin:0 auto 20px;font-weight:600}
+.grain{position:absolute;color:var(--gold);opacity:.95}
+.grain svg{width:96px;height:96px}
+.grain.tl{top:10px;left:16px}.grain.tr{top:10px;right:16px}.grain.bl{bottom:10px;left:16px}.grain.br{bottom:10px;right:16px}
+.btn{display:inline-block;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;border-radius:6px;padding:11px 26px;border:0;cursor:pointer;font-size:1rem}
+.btn-gold{background:var(--gold-l);color:var(--dark)}
+.btn-brick{background:var(--brick);color:#fff}
+.btn-light{background:#fff;color:var(--brick)}
+.btn-whatsapp{background:#3d7a44;color:#fff}
+/* Cards + filled scene photo slots */
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.work-card{background:#f7ead0;border:3px solid var(--brick2);border-radius:10px;padding:12px;box-shadow:0 3px 8px rgba(67,28,10,.12);position:relative;text-align:center}
+.work-card.left{text-align:left}
+.work-card h3{font-size:1.24rem;margin:10px 0 5px}
+.work-card p{font-family:Arial,sans-serif;font-size:.9rem}
+.work-card .learn{font-family:Arial,sans-serif;display:inline-block;margin-top:8px;color:var(--brick)}
+.corner-wheat{position:absolute;width:42px;height:60px;z-index:3;pointer-events:none}
+.corner-wheat svg{width:100%;height:100%}
+.corner-wheat.tl{top:4px;left:4px}
+.corner-wheat.br{bottom:4px;right:4px;transform:rotate(180deg)}
+.photo-slot{border-radius:8px;height:150px;display:block;position:relative;overflow:hidden;color:var(--dark);font-family:Arial,sans-serif}
+.photo-slot.tall{height:185px}
+.photo-slot svg.scene{width:100%;height:100%;display:block}
+.slot-label{position:absolute;left:6px;bottom:6px;background:rgba(255,250,240,.88);border-radius:4px;padding:2px 7px;font-size:.66rem;line-height:1.3;max-width:92%}
+.slot-a{background:var(--sand)}.slot-b{background:#eed9ae}.slot-c{background:#e8cfa0}.slot-d{background:#f0deb8}
+/* About - text | portrait chairman card | two small photos beside it */
+.about-grid{display:grid;grid-template-columns:1.5fr .58fr .58fr;gap:26px;align-items:start}
+.about-grid p{font-family:Arial,sans-serif;margin-bottom:12px;font-size:.99rem}
+.chair-card{border:9px solid #a5502f;border-radius:8px;padding:7px;background:var(--card);text-align:center;box-shadow:0 4px 10px rgba(67,28,10,.18)}
+.chair-slot{height:196px;border-radius:4px}
+.chair-name{background:var(--cream2);margin-top:7px;padding:7px 4px;font-weight:700;color:var(--dark);border-top:3px solid var(--brick2)}
+.chair-name span{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.82rem}
+.mini-slots{display:grid;gap:12px}
+.mini-slot{height:118px;border-radius:6px}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.impact-card{background:linear-gradient(var(--cream2),var(--cream2)) padding-box,linear-gradient(#8a3a1e 2px,transparent 2px) 0 0/46px 22px,linear-gradient(90deg,#8a3a1e 2px,transparent 2px) 0 0/46px 44px,linear-gradient(90deg,#8a3a1e 2px,transparent 2px) 23px 22px/46px 44px,#b05a34 border-box;border:9px solid transparent;border-radius:8px;padding:14px 14px 12px;text-align:center;font-family:Arial,sans-serif}
+.impact-card svg{width:34px;height:34px;color:var(--gold-d)}
+.impact-card p{font-weight:700;margin-top:6px;font-size:.92rem}
+/* Work page side wheat down both edges */
+.work-main{position:relative}
+.edge-stalk{position:absolute;top:70px;width:118px;height:430px;opacity:.95;z-index:0;pointer-events:none}
+.edge-stalk svg{width:100%;height:100%}
+.edge-stalk.left{left:6px}
+.edge-stalk.right{right:6px;transform:scaleX(-1)}
+/* Donate - full decorative scene */
+.donate-scene{position:relative;padding:10px 20px;overflow:hidden;background:var(--cream)}
+.donate-head .wheat-divider svg{width:255px;height:34px}
+.donate-head{position:relative;z-index:3;text-align:center}
+.donate-head h1{font-size:2.15rem}
+.donate-head p{font-family:Arial,sans-serif;margin-top:6px}
+.donate-card{position:relative;z-index:3;max-width:470px;margin:8px auto 0;background:var(--cream2);border:12px solid #a5502f;border-radius:10px;padding:10px 20px 8px;box-shadow:0 8px 20px rgba(67,28,10,.2)}
+.bank-head{text-align:center;margin-bottom:2px}
+.bank-head svg{width:92px;height:38px}
+.donate-card h2{text-align:center;font-size:1.32rem;margin-top:0}
+.bank-rows{background:#fffdf7;border-radius:8px;padding:4px 14px;margin-top:7px}
+.bank-row{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--sand);font-family:Arial,sans-serif;line-height:1.35}
+.bank-row:last-child{border-bottom:0}
+.bank-row .row-ic{flex:0 0 24px;color:var(--brick2)}
+.bank-row .row-ic svg{width:24px;height:24px;display:block}
+.bank-row .row-main{flex:1;min-width:0}
+.bank-row .lbl{display:block;font-size:.78rem;font-weight:700;color:var(--dark)}
+.bank-row .val{display:block;font-size:.86rem;color:var(--ink)}
+.copy-btn{flex:0 0 30px;width:30px;height:30px;border:0;background:transparent;color:var(--brick2);cursor:pointer;padding:3px}
+.copy-btn svg{width:22px;height:22px;display:block}
+.donate-note{font-family:Arial,sans-serif;text-align:center;margin-top:7px;font-size:.86rem}
+.scene-pot{position:absolute;width:152px;height:214px;z-index:1}
+.scene-pot svg{width:100%;height:100%}
+.scene-pot.p1{left:13%;top:40px}
+.scene-pot.p2{right:13%;top:40px}
+.scene-sheaf{position:absolute;width:178px;height:238px;z-index:1}
+.scene-sheaf svg{width:100%;height:100%}
+.scene-sheaf.sh1{left:1%;bottom:0}
+.scene-sheaf.sh2{right:2%;bottom:56px;width:142px;height:192px}
+.scene-stack{width:152px;height:74px}
+.ss1{left:6%;top:47%}.ss2{right:6.5%;top:38%}.ss3{left:14.5%;bottom:5%;width:128px;height:60px}
+.semi{position:absolute;z-index:0;pointer-events:none}
+.semi.s-left{left:-38px;top:33%;width:96px;height:96px;border-radius:50%;background:var(--gold-l);opacity:.75}
+.semi.s-right{right:-30px;top:52%;width:104px;height:104px;border-radius:50%;background-color:#b05a34;background-image:linear-gradient(#8a3a1e 2px,transparent 2px),linear-gradient(90deg,#8a3a1e 2px,transparent 2px);background-size:34px 20px}
+.semi.s-bottom{right:11%;bottom:-34px;width:92px;height:92px;border-radius:50%;background:var(--brick2);opacity:.55}
+.donate-cut{width:170px;height:104px;z-index:0}
+/* Gallery */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 0 2px}
+.filter-btn{font-family:Arial,sans-serif;border:2px solid transparent;background:transparent;padding:7px 16px;border-radius:999px;cursor:pointer;font-size:.96rem;color:var(--ink)}
+.filter-btn.active{background:var(--brick2);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.g-card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.g-card .photo-slot{height:152px;border-radius:0;padding:10px 8px 2px}
+.g-card .photo-slot svg.scene{height:100%;width:100%}
+.loc-tag{position:absolute;top:8px;right:8px;background:var(--gold-l);color:var(--dark);border-radius:999px;padding:3px 10px;font-size:.7rem;font-weight:700;z-index:2}
+.g-body{padding:9px 14px 11px}.g-body h3{font-size:1.05rem}.g-body p{font-family:Arial,sans-serif;font-size:.88rem;color:var(--muted)}
+.cta-band{background:var(--brick2);color:#fff;text-align:center;padding:16px 20px;margin-top:24px;position:relative;overflow:hidden}
+.cta-band h2{color:#fff;font-size:1.35rem;margin-bottom:10px;position:relative;z-index:2}
+.cta-band .btn{margin:0 6px;position:relative;z-index:2}
+.cta-wheat{position:absolute;bottom:-6px;width:132px;height:148px;opacity:.7}
+.cta-wheat svg{width:100%;height:100%}
+.cta-wheat.left{left:6px}.cta-wheat.right{right:6px;transform:scaleX(-1)}
+/* Contact - light brick-wall band (offset courses, not a grid) */
+.brick-wall-band{background-color:var(--cream2);background-image:linear-gradient(rgba(165,80,47,.17) 2px,transparent 2px),linear-gradient(90deg,rgba(165,80,47,.15) 2px,transparent 2px),linear-gradient(90deg,rgba(165,80,47,.15) 2px,transparent 2px);background-size:96px 24px,96px 48px,96px 48px;background-position:0 0,0 0,48px 24px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;max-width:920px;margin:0 auto;align-items:start}
+.reach-card{background:var(--terra);color:#fff;border-radius:10px;padding:18px 22px 0;overflow:hidden}
+.reach-card h2{color:#fff;text-align:center;font-size:1.5rem}
+.reach-card .love{text-align:center;font-family:Arial,sans-serif;margin:4px 0 12px}
+.reach-row{display:flex;gap:13px;align-items:center;font-family:Arial,sans-serif;margin-bottom:10px;word-break:break-word}
+.reach-row .ic{background:#fff;color:var(--brick);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.reach-row .ic svg{width:19px;height:19px}
+.reach-card a{color:#fff}
+.wheat-foot{display:flex;justify-content:space-between;align-items:flex-end;margin:8px -6px 0}
+.wheat-foot svg{width:86px;height:130px}
+.form-card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:18px 22px}
+.form-card h2{text-align:center;margin-bottom:10px;font-size:1.5rem}
+.field{margin-bottom:9px}.field label{display:block;font-family:Arial,sans-serif;font-weight:700;margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:1rem;background:#fff}
+.field .err{color:#b3261e;font-family:Arial,sans-serif;font-size:.85rem;display:none}
+.form-success{display:none;background:#eaf5ea;border:1.5px solid #3d7a44;border-radius:6px;padding:12px;font-family:Arial,sans-serif;margin-top:14px;text-align:center}
+.whatsapp-note{font-family:Arial,sans-serif;font-size:.82rem;margin-top:8px}
+/* Footer */
+.site-footer{background:var(--dark);color:#f3e6cf;margin-top:0}
+.footer-in{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:28px;padding:18px 0 4px}
+.site-footer h3{color:#fff;margin-bottom:10px;font-size:1.05rem}
+.site-footer a{color:#f3e6cf;text-decoration:none}
+.site-footer ul{list-style:none;font-family:Arial,sans-serif;font-size:.92rem}
+.site-footer li{margin-bottom:6px}
+.footer-brand{display:flex;gap:12px;align-items:flex-start}
+.footer-brand img{height:60px;width:auto;border-radius:0;object-fit:contain;background:transparent}
+.footer-bottom{border-top:1px solid rgba(243,230,207,.25);padding:8px 0 10px;text-align:center;font-family:Arial,sans-serif;font-size:.88rem}
+.footer-bottom p{margin:3px 0}
+/* R3 - dense layered wheat, brick scene, fold compression */
+/* Dense sprays: wider/taller boxes so the 14-stem layered spray reads at source weight */
+.band-stalk.dense{width:218px;height:192px;bottom:-16px}
+.band-stalk.dense.left{left:6px}
+.band-stalk.dense.right{right:6px}
+/* Work page-edge sprays: large and inboard beside the cards, not clipped at the extreme edge */
+.edge-stalk.dense{width:190px;height:345px;top:36px}
+.edge-stalk.dense.left{left:14px}
+.edge-stalk.dense.right{right:14px}
+/* Gallery: sprays flank the title inside the band (source ~x310 / ~x975 at 1376px) */
+.band-stalk.flank-l{left:17%}
+.band-stalk.flank-r{right:17%;left:auto}
+/* Compact hero band (Gallery + Contact) */
+.hero-band.compact{padding:12px 20px 10px}
+.hero-band.compact h1{font-size:2.05rem}
+/* Gallery compression so the CTA band sits fully above the fold */
+.g-card .photo-slot{height:118px}
+.gallery-grid{gap:12px;margin-top:10px}
+.g-body{padding:7px 14px 9px}
+.filter-bar{padding:8px 0 0}
+.cta-band{margin-top:14px;padding:12px 20px 14px}
+.cta-band h2{font-size:1.28rem;margin-bottom:8px}
+/* Contact band: real offset-course brick wall rendered as an SVG layer, no graph-paper grid */
+.brick-wall-band{background-image:none;position:relative}
+.brick-wall-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0}
+.brick-wall-band h1,.brick-wall-band .sub{position:relative;z-index:2}
+.brick-wall-band .band-stalk{z-index:1}
+/* Contact Reach Out row: dense filled wheat row filling the card base */
+.wheat-foot{margin:6px -14px 0;gap:0}
+.wheat-foot svg{width:72px;height:74px;flex:1 1 0;min-width:0}
+/* Contact page compression: footer fully inside the first 768px */
+.contact-compact .site-header .brand img{height:66px}
+.contact-compact .header-in{padding:1px 0}
+.contact-compact .section{padding:8px 0}
+.contact-compact .hero-band.compact{padding:9px 20px 7px}
+.contact-compact .hero-band.compact h1{font-size:1.9rem}
+.contact-compact .reach-card{padding:11px 20px 0}
+.contact-compact .reach-card h2{font-size:1.32rem}
+.contact-compact .reach-card .love{margin:1px 0 6px}
+.contact-compact .reach-row{margin-bottom:5px;line-height:1.35}
+.contact-compact .reach-row .ic{width:30px;height:30px;flex-basis:30px}
+.contact-compact .form-card{padding:13px 20px}
+.contact-compact .form-card h2{font-size:1.38rem;margin-bottom:7px}
+.contact-compact .field{margin-bottom:7px}
+.contact-compact .field label{margin-bottom:3px}
+.contact-compact .field input,.contact-compact .field textarea{padding:8px 12px}
+.contact-compact .whatsapp-note{font-size:.78rem;margin-top:5px}
+.contact-compact .site-footer .footer-in{padding:7px 0 1px;gap:20px}
+.contact-compact .site-footer h3{margin-bottom:4px;font-size:.98rem}
+.contact-compact .site-footer li{margin-bottom:1px}
+.contact-compact .site-footer ul{font-size:.85rem;line-height:1.3}
+.contact-compact .footer-brand img{height:42px}
+.contact-compact .footer-bottom{padding:4px 0 5px;font-size:.82rem}
+.contact-compact .footer-bottom p{margin:1px 0}
+/* About page compression: footer band enters the first screen */
+.about-compact .section{padding:13px 0}
+.about-compact .hero-band{padding:14px 20px 10px}
+.about-compact .about-grid p{margin-bottom:8px;font-size:.96rem}
+.about-compact .chair-slot{height:148px}
+.about-compact .mini-slot{height:92px}
+.about-compact .mini-slots{gap:10px}
+.about-compact .impact-grid{margin-top:12px;gap:16px}
+.about-compact .impact-card{padding:10px 12px 9px}
+/* Donate brick stacks: varied scene sizes (SVG scene inside, no even grid) */
+.scene-stack{width:170px;height:96px}
+.ss1{left:5%;top:45%}
+.ss2{right:5.5%;top:36%;width:186px;height:78px}
+.ss3{left:13.5%;bottom:4%;width:138px;height:62px}
+/* Responsive */
+@media(max-width:900px){.card-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.contact-grid{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr}.footer-in{grid-template-columns:1fr}.edge-stalk{display:none}.scene-pot.p1{left:2%}.scene-pot.p2{right:2%}}
+@media(max-width:640px){
+ .nav-toggle{display:block}
+ .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:14px 20px;gap:6px;border-bottom:3px solid var(--sand)}
+ .main-nav.open{display:flex}
+ .site-header{position:relative}
+ .card-grid,.gallery-grid{grid-template-columns:1fr}
+ .hero-band h1{font-size:1.85rem}.mission-inner h1{font-size:1.45rem}
+ .mission-inner{padding:26px 14px}.grain svg{width:36px;height:36px}
+ .brick-cutout{width:110px;height:52px}
+ .scene-pot,.scene-sheaf{display:none}
+ .brand img{height:60px}
+ .band-stalk{width:96px;height:110px;left:6px}
+ .band-stalk.right{left:auto;right:6px}
+}

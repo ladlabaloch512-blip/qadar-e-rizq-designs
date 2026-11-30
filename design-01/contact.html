@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Qadar-e-Rizq | Free Food Project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- Contact source header: pale sage/grey-green tinted bar, large
+     two-line wordmark, nav labels "Our Projects" and "Galleries",
+     Contact underlined, wide gold DONATE NOW pill at the far right. -->
+<header class="site-header sage">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo">
+      <span class="brand-text">
+        <span class="brand-name">Qadar-e-Rizq</span>
+        <span class="brand-sub">(Free Food Project)</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="#c9a227" stroke-width="2.4" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="work.html">Our Projects</a>
+      <a href="gallery.html">Galleries</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="donate.html" class="nav-donate wide">DONATE NOW</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Banner ~140px tall. U-14: the source's large geometric star patterns
+     on both sides are replaced by large gold wheat-cluster artwork
+     filling both sides of the band at the same weight (star motifs are
+     barred; wheat is the approved neutral replacement). -->
+<section class="page-banner tall" style="padding:.95rem 0 .8rem">
+  <svg class="banner-art left" viewBox="0 0 120 140" aria-hidden="true"><g stroke="#c9a227" stroke-width="3" fill="none"><path d="M30 138V50M60 138V34M90 138V50"/></g><g fill="#c9a227"><path d="M30 52c-11-4-16-15-15-27 11 3 17 14 15 27zM30 52c11-4 16-15 15-27-11 3-17 14-15 27zM30 82c-11-4-16-15-15-27 11 3 17 14 15 27zM30 82c11-4 16-15 15-27-11 3-17 14-15 27zM60 36c-11-4-16-15-15-27 11 3 17 14 15 27zM60 36c11-4 16-15 15-27-11 3-17 14-15 27zM60 66c-11-4-16-15-15-27 11 3 17 14 15 27zM60 66c11-4 16-15 15-27-11 3-17 14-15 27zM60 96c-11-4-16-15-15-27 11 3 17 14 15 27zM60 96c11-4 16-15 15-27-11 3-17 14-15 27zM90 52c-11-4-16-15-15-27 11 3 17 14 15 27zM90 52c11-4 16-15 15-27-11 3-17 14-15 27zM90 82c-11-4-16-15-15-27 11 3 17 14 15 27zM90 82c11-4 16-15 15-27-11 3-17 14-15 27z"/></g></svg>
+  <svg class="banner-art right" viewBox="0 0 120 140" aria-hidden="true"><g stroke="#c9a227" stroke-width="3" fill="none"><path d="M30 138V50M60 138V34M90 138V50"/></g><g fill="#c9a227"><path d="M30 52c-11-4-16-15-15-27 11 3 17 14 15 27zM30 52c11-4 16-15 15-27-11 3-17 14-15 27zM30 82c-11-4-16-15-15-27 11 3 17 14 15 27zM30 82c11-4 16-15 15-27-11 3-17 14-15 27zM60 36c-11-4-16-15-15-27 11 3 17 14 15 27zM60 36c11-4 16-15 15-27-11 3-17 14-15 27zM60 66c-11-4-16-15-15-27 11 3 17 14 15 27zM60 66c11-4 16-15 15-27-11 3-17 14-15 27zM60 96c-11-4-16-15-15-27 11 3 17 14 15 27zM60 96c11-4 16-15 15-27-11 3-17 14-15 27zM90 52c-11-4-16-15-15-27 11 3 17 14 15 27zM90 52c11-4 16-15 15-27-11 3-17 14-15 27zM90 82c-11-4-16-15-15-27 11 3 17 14 15 27zM90 82c11-4 16-15 15-27-11 3-17 14-15 27z"/></g></svg>
+  <div class="wrap">
+    <h1 style="text-transform:none">Contact Us</h1>
+    <p>Get in touch with Qadar-e-Rizq (Free Food Project) to support our mission</p>
+  </div>
+</section>
+
+<section class="section" style="padding:.95rem 0 .7rem">
+  <div class="wrap contact-grid">
+    <div class="panel">
+      <h2>Send Us a Message</h2>
+      <!-- Source form: placeholders only, no visible labels above inputs.
+           Labels are kept for accessibility but visually hidden. -->
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div>
+            <label class="sr-only" for="cf-name">Your Name</label>
+            <input id="cf-name" name="name" type="text" placeholder="Your Name" autocomplete="name">
+          </div>
+          <div>
+            <label class="sr-only" for="cf-phone">Phone Number</label>
+            <input id="cf-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel">
+          </div>
+        </div>
+        <label class="sr-only" for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" placeholder="Message"></textarea>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="send-btn" type="submit">Send Message</button>
+        <div class="form-success" id="form-success" role="status"></div>
+      </form>
+    </div>
+
+    <div class="panel gold-panel">
+      <h2>Contact Information</h2>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4-2 1.5a12 12 0 0 0 5.4 5.4L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg>
+        <div><b>Phone</b><span>+92 321 4300144</span></div>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div><b>Location</b><span>Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</span></div>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <div><b>Email</b><span>[Email - to be confirmed by Qadar-e-Rizq]</span></div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.facebook.com/teamYouhanabadfreefood" aria-label="Qadar-e-Rizq on Facebook - Free Food VIP Team Youhanabad">
+          <svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+        </a>
+      </div>
+      <div style="margin-top:.7rem">
+        <a class="btn btn-gold" href="#">Chat on WhatsApp</a>
+        <p class="wa-note">[WhatsApp number to be confirmed - do not link to a number yet]</p>
+      </div>
+      <!-- Gold patterned strip along the base of the panel (source). -->
+      <div class="panel-strip" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo">
+          <h3 style="margin:0">Qadar-e-Rizq</h3>
+        </div>
+        <p>Free Food Project. A free food organisation in Youhanabad, Lahore, providing free food for needy and deserving people, open to people of all religions.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/teamYouhanabadfreefood" aria-label="Qadar-e-Rizq on Facebook - Free Food VIP Team Youhanabad">
+            <svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="work.html">Our Work</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact Us</h3>
+        <ul>
+          <li>Phone: <a href="tel:+923214300144">+92 321 4300144</a></li>
+          <li>Address: Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</li>
+          <li>Email: [Email - to be confirmed by Qadar-e-Rizq]</li>
+          <li>Facebook: <a href="https://www.facebook.com/teamYouhanabadfreefood">Free Food VIP Team Youhanabad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; Qadar-e-Rizq (Free Food Project). All Rights Reserved.</div>
+      <div class="crafted">Crafted by ABIZ Global Services</div>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
