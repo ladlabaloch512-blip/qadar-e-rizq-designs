@@ -29,12 +29,22 @@ filterBtns.forEach(function (btn) {
 var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery-card'));
 var lb = document.getElementById('lightbox');
 if (lb && tiles.length) {
-  var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), current = 0;
+  var lbImg = null, lbCap = lb.querySelector('.lb-cap'), current = 0;
+  function ensureLbImg() {
+    if (!lbImg) {
+      lbImg = document.createElement('img');
+      lbImg.alt = '';
+      // keep the original slot: between the prev and next buttons
+      var nx = lb.querySelector('.lb-next');
+      nx.parentNode.insertBefore(lbImg, nx);
+    }
+  }
   function visibleTiles() { return tiles.filter(function (t) { return t.style.display !== 'none'; }); }
   function show(i) {
     var list = visibleTiles(); if (!list.length) return;
     current = (i + list.length) % list.length;
     var img = list[current].querySelector('img');
+    ensureLbImg();
     lbImg.src = img.src; lbImg.alt = img.alt;
     lbCap.textContent = list[current].getAttribute('data-caption') || img.alt;
   }

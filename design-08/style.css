@@ -81,7 +81,7 @@ a{color:var(--green)}
 .chairman-card{text-align:left}
 .chairman-slot{width:180px;aspect-ratio:3/4;background:linear-gradient(160deg,#3a3a38,#232320);border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center}
 .chairman-slot svg{width:64px;height:64px;stroke:var(--gold-soft);fill:none;stroke-width:1.4}
-.chairman-name{position:absolute;left:0;right:0;bottom:0;background:rgba(12,42,30,.92);color:#f3e9c8;font-family:var(--serif);font-size:.95rem;padding:8px 4px;text-align:center}
+.chairman-slot .chairman-name{position:absolute;left:0;right:0;bottom:0;background:rgba(12,42,30,.92);color:#f3e9c8;font-family:var(--serif);font-size:.95rem;padding:8px 4px;text-align:center}
 .chairman-role{font-size:.98rem;line-height:1.5;color:#333a35;margin-top:12px}
 /* Work */
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;position:relative}
@@ -199,7 +199,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 .mobile-bar a{flex:1;text-align:center;color:#f3e9c8;text-decoration:none;padding:14px 4px;font-weight:700;font-size:.92rem;border-right:1px solid rgba(205,178,106,.35)}
 .mobile-bar a:last-child{border-right:0;background:var(--gold);color:var(--green-deep)}
 }
-@media (max-width:560px){.programs{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.brand-name{font-size:1.1rem;white-space:normal}.brand img{height:48px}.wrap{padding:0 18px}.bank-card{padding:26px 20px}.bank-row .lbl{min-width:110px}.about-banner{aspect-ratio:16/10}}
+@media (max-width:560px){.programs{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.brand-name{font-size:1.1rem;white-space:normal}.brand img{height:48px}.wrap{padding:0 18px}.bank-card{padding:26px 20px}.bank-row .lbl{min-width:110px}.about-banner{aspect-ratio:16/10}.hero-photo::before{inset:-8px}.hero-photo::after{inset:-16px}}
 @media print{
 .site-header,.site-footer,.mobile-bar,.trust-strip,.confirm-strip,.faq,.side-card,.btn-print{display:none!important}
 body{background:#fff;padding-bottom:0}

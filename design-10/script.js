@@ -38,8 +38,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // Gallery lightbox with keyboard navigation (I-05)
   var lb = document.getElementById("lightbox");
   if (lb && items.length) {
-    var lbImg = lb.querySelector("img");
+    var lbImg = null;
     var lbCap = lb.querySelector("p");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.alt = "";
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     var current = 0;
     function visibleItems() {
       return items.filter(function (i) { return !i.classList.contains("hidden"); });
@@ -47,6 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function show(item) {
       var img = item.querySelector("img");
       var cap = item.querySelector("figcaption");
+      ensureLbImg();
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCap.textContent = cap ? cap.textContent.trim() : "";

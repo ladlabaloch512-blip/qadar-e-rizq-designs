@@ -27,11 +27,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var lb = document.getElementById('lightbox');
   if (lb) {
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery-item .tile'));
-    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), cur = 0;
+    var lbImg = null, lbCap = lb.querySelector('.lb-cap'), cur = 0;
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement('img');
+        lbImg.alt = '';
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     function visibleTiles() { return tiles.filter(function (t) { return t.closest('.gallery-item').style.display !== 'none'; }); }
     function show(i) {
       var vis = visibleTiles(); if (!vis.length) return;
       cur = (i + vis.length) % vis.length;
+      ensureLbImg();
       lbImg.src = vis[cur].getAttribute('data-full');
       lbImg.alt = vis[cur].querySelector('img').alt;
       lbCap.textContent = vis[cur].getAttribute('data-caption');

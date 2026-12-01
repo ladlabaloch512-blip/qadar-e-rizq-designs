@@ -47,8 +47,15 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Gallery lightbox: click to open large, arrows + keyboard, Esc closes */
   var lightbox = document.getElementById("lightbox");
   if (lightbox && items.length) {
-    var lbImg = lightbox.querySelector("img");
+    var lbImg = null;
     var lbCaption = lightbox.querySelector(".lb-caption");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.alt = "";
+        lbCaption.parentNode.insertBefore(lbImg, lbCaption);
+      }
+    }
     var visible = function () {
       return Array.prototype.filter.call(items, function (i) { return !i.hidden; });
     };
@@ -59,6 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
       current = ((idx % list.length) + list.length) % list.length;
       var img = list[current].querySelector("img");
       var cap = list[current].querySelector("figcaption");
+      ensureLbImg();
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCaption.textContent = cap ? cap.textContent.trim() : "";

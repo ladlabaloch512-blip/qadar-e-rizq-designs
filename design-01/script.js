@@ -66,8 +66,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var lightbox = document.getElementById("lightbox");
   if (lightbox && tiles.length) {
-    var lbImg = lightbox.querySelector("img");
+    var lbImg = null;
     var lbCap = lightbox.querySelector(".lightbox-cap");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.alt = "";
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     var current = 0;
 
     function visibleTiles() {
@@ -79,6 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
       current = ((idx % vis.length) + vis.length) % vis.length;
       var img = vis[current].querySelector("img");
       var cap = vis[current].querySelector("figcaption");
+      ensureLbImg();
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCap.textContent = cap ? cap.textContent : "";
@@ -89,6 +97,12 @@ document.addEventListener("DOMContentLoaded", function () {
     tiles.forEach(function (tile) {
       tile.addEventListener("click", function () {
         show(visibleTiles().indexOf(tile));
+      });
+      tile.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          show(visibleTiles().indexOf(tile));
+        }
       });
     });
     lightbox.querySelector(".lb-close").addEventListener("click", close);

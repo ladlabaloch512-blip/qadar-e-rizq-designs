@@ -40,8 +40,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // Gallery lightbox (I-05): click to open, arrows / Esc / close button
   var lightbox = document.getElementById("lightbox");
   if (lightbox && galleryCards.length) {
-    var lbImg = lightbox.querySelector("img");
+    var lbImg = null;
     var lbCap = lightbox.querySelector(".lb-cap");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.alt = "";
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     var current = 0;
     function visibleCards() {
       return Array.prototype.filter.call(galleryCards, function (c) { return c.style.display !== "none"; });
@@ -51,6 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!list.length) return;
       current = ((idx % list.length) + list.length) % list.length;
       var card = list[current];
+      ensureLbImg();
       lbImg.src = card.getAttribute("data-full");
       lbImg.alt = card.getAttribute("data-caption");
       lbCap.textContent = card.getAttribute("data-caption");

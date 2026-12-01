@@ -69,8 +69,16 @@ var BANK_DETAILS = {
   /* Gallery lightbox with arrow-key navigation (I-05) */
   var lightbox = document.getElementById("lightbox");
   if (lightbox) {
-    var lbImg = document.getElementById("lbImg");
+    var lbImg = null;
     var lbCap = document.getElementById("lbCap");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.id = "lbImg";
+        lbImg.alt = "";
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
     var current = 0;
 
@@ -78,6 +86,7 @@ var BANK_DETAILS = {
       return tiles.filter(function (t) { return !t.closest(".gallery-item").classList.contains("hidden"); });
     }
     function show(tile) {
+      ensureLbImg();
       lbImg.src = tile.getAttribute("data-full");
       lbImg.alt = tile.getAttribute("data-caption");
       lbCap.textContent = tile.getAttribute("data-caption");

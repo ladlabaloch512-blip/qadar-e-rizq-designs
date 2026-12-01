@@ -39,8 +39,15 @@ filterBtns.forEach(function (btn) {
 // Gallery lightbox (I-05): click a tile to open it large; arrow keys, Esc, close button
 var lightbox = document.getElementById("lightbox");
 if (lightbox && items.length) {
-  var lbImg = lightbox.querySelector("img");
+  var lbImg = null;
   var lbCap = lightbox.querySelector("p");
+  function ensureLbImg() {
+    if (!lbImg) {
+      lbImg = document.createElement("img");
+      lbImg.alt = "Gallery photo enlarged";
+      lbCap.parentNode.insertBefore(lbImg, lbCap);
+    }
+  }
   var visible = [];
   var current = 0;
   function refreshVisible() {
@@ -53,6 +60,7 @@ if (lightbox && items.length) {
     current = (idx + visible.length) % visible.length;
     var img = visible[current].querySelector("img");
     var cap = visible[current].querySelector("figcaption");
+    ensureLbImg();
     lbImg.src = img.src;
     lbImg.alt = img.alt;
     lbCap.textContent = cap ? cap.textContent : "";

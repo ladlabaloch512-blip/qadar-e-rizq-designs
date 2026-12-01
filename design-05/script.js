@@ -46,8 +46,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // Gallery lightbox (I-05): click to open, arrows / keyboard, Esc to close
   var lightbox = document.getElementById("lightbox");
   if (lightbox && galCards.length) {
-    var lbImg = lightbox.querySelector("img");
+    var lbImg = null;
     var lbCap = lightbox.querySelector("figcaption");
+    function ensureLbImg() {
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbImg.alt = "";
+        lbCap.parentNode.insertBefore(lbImg, lbCap);
+      }
+    }
     var visible = [];
     var current = 0;
     function refreshVisible() {
@@ -59,6 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!visible.length) { return; }
       current = (idx + visible.length) % visible.length;
       var img = visible[current].querySelector("img");
+      ensureLbImg();
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCap.textContent = visible[current].getAttribute("data-caption") || img.alt;
