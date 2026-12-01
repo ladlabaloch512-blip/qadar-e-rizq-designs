@@ -206,3 +206,13 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
  .bank-card{border:1px solid #999;box-shadow:none}
  .bank-card::before{content:"Qadar-e-Rizq";display:block;font-family:Georgia,serif;font-size:1.4rem;text-align:center;margin-bottom:10px}
 }
+/* Final spot-check fixes (2026-12-01) */
+.gallery-item img.crop-top{object-position:center top}
+.empty-state.hero-state.ramadan-hero{gap:18px;padding:44px 32px}
+.ramadan-hero .wheat-cluster{display:flex;gap:16px;align-items:flex-end;color:var(--gold)}
+.ramadan-hero .wheat-cluster svg{width:52px;height:52px}
+.ramadan-hero .wheat-cluster svg.mid{width:74px;height:74px;color:var(--green)}
+.empty-state.hero-state .ramadan-hero-title{font-weight:700;font-size:1.15rem;color:var(--green-deep);max-width:540px}
+.empty-state.hero-state .ramadan-hero-mission{font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;line-height:1.5;color:var(--green-deep);max-width:660px}
+.empty-state.hero-state .ramadan-hero-facts{font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);max-width:640px}
+@media(max-width:640px){.empty-state.hero-state.ramadan-hero{aspect-ratio:auto;min-height:360px;padding:32px 20px}.empty-state.hero-state .ramadan-hero-mission{font-size:1.22rem}}
