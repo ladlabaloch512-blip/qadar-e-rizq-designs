@@ -7,69 +7,116 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header header-light">
+<header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="index.html"><span class="brand-logo"><img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo"></span></a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-    <nav class="main-nav"><a href="index.html" class="active">Home</a><a href="about.html">Our Story &#9662;</a><a href="work.html">Our Campaigns &#9662;</a><a href="donate.html">Get Involved &#9662;</a><a href="contact.html">Contact</a><a class="btn btn-small donate-head" href="donate.html">Donate Now</a></nav>
+    <a class="brand" href="index.html"><span class="brand-chip"><img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo"></span><span class="brand-text"><strong>Qadar-e-Rizq</strong><small>Free Food Project</small></span></a>
+    <nav class="main-nav" id="mainNav"><a href="index.html" class="active">Home</a><a href="about.html">About Us</a><a href="work.html">Our Work</a><a href="donate.html">Donate</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-small header-donate" href="donate.html">Donate Now</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
   </div>
 </header>
 
-<section class="hero-black hero">
-  <div class="hero-faded" aria-hidden="true"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg></div>
-  <div class="hero-stripes" aria-hidden="true"></div>
+<section class="hero-home">
   <div class="wrap hero-grid">
-    <div>
-      <h1><span class="gold">Our Mission Is To Serve Humanity &amp; End Hunger</span></h1>
-      <p class="sub">Without any discrimination &amp; irrespective of cast, creed, religion &amp; color.</p>
+    <div class="hero-copy">
+      <p class="eyebrow">Qadar-e-Rizq &middot; Youhanabad, Lahore</p>
+      <h1>Free Food for <span style="color:var(--gold2)">Youhanabad</span></h1>
+      <p class="sub">Free food for needy and deserving people in Youhanabad, Lahore, open to people of all religions.</p>
       <div class="hero-actions">
-        <a class="btn" href="donate.html">Get Involved</a>
-        <a class="btn btn-outline" href="about.html">Learn More</a>
+        <a class="btn" href="donate.html">Donate Now</a>
+        <a class="btn btn-outline" href="work.html">See Our Work</a>
       </div>
     </div>
-    <div class="hero-photo">
-      <span class="wheat-pos wp-tl"><svg class="wheat-art" viewBox="0 0 36 110" aria-hidden="true"><path d="M18 108 V40" stroke="#d9a81c" stroke-width="3" fill="none"/><g fill="#d9a81c"><ellipse cx="10" cy="30" rx="5" ry="11" transform="rotate(-28 10 30)"/><ellipse cx="26" cy="30" rx="5" ry="11" transform="rotate(28 26 30)"/><ellipse cx="10" cy="50" rx="5" ry="11" transform="rotate(-28 10 50)"/><ellipse cx="26" cy="50" rx="5" ry="11" transform="rotate(28 26 50)"/><ellipse cx="18" cy="15" rx="5" ry="12"/></g></svg></span><span class="wheat-pos wp-tr"><svg class="wheat-art" viewBox="0 0 36 110" aria-hidden="true"><path d="M18 108 V40" stroke="#d9a81c" stroke-width="3" fill="none"/><g fill="#d9a81c"><ellipse cx="10" cy="30" rx="5" ry="11" transform="rotate(-28 10 30)"/><ellipse cx="26" cy="30" rx="5" ry="11" transform="rotate(28 26 30)"/><ellipse cx="10" cy="50" rx="5" ry="11" transform="rotate(-28 10 50)"/><ellipse cx="26" cy="50" rx="5" ry="11" transform="rotate(28 26 50)"/><ellipse cx="18" cy="15" rx="5" ry="12"/></g></svg></span><span class="wheat-pos wp-bl"><svg class="wheat-art" viewBox="0 0 36 110" aria-hidden="true"><path d="M18 108 V40" stroke="#d9a81c" stroke-width="3" fill="none"/><g fill="#d9a81c"><ellipse cx="10" cy="30" rx="5" ry="11" transform="rotate(-28 10 30)"/><ellipse cx="26" cy="30" rx="5" ry="11" transform="rotate(28 26 30)"/><ellipse cx="10" cy="50" rx="5" ry="11" transform="rotate(-28 10 50)"/><ellipse cx="26" cy="50" rx="5" ry="11" transform="rotate(28 26 50)"/><ellipse cx="18" cy="15" rx="5" ry="12"/></g></svg></span>
-      <div class="photo-slot scene-slot hero-slot" role="img" aria-label="Photo slot for food distribution"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg><span class="slot-label"><b>Food Distribution</b> [Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span></div>
-    </div>
+    <figure class="hero-art">
+      <img src="assets/night-bread-girl.jpg" alt="A young girl receiving a bag of bread during a night food distribution in Youhanabad">
+      <figcaption>Night food distribution in Youhanabad, Lahore.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section-dark home-work">
+<div class="trust-strip"><div class="wrap trust-in"><span>Since 24 March 2019</span><span>Led by Chairman Simon Walter</span><span>Youhanabad, Lahore</span><a href="https://www.facebook.com/teamYouhanabadfreefood">See our work on Facebook</a></div></div>
+
+<section class="safe-strip">
+  <div class="wrap safe-grid">
+    <div class="safe-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg><h3>Free food for people in need</h3><p>Youhanabad, Lahore</p></div>
+    <div class="safe-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15.5 14.6c2.9-.3 4.6 1.4 5.1 4.4"/></svg><h3>Open to people of all religions</h3><p>Everyone in need is welcome.</p></div>
+    <div class="safe-card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.6 2.6 10.6A5 5 0 0 1 12 6.4a5 5 0 0 1 9.4 4.2C20 15.6 12 20.5 12 20.5z"/></svg><h3>Serve humanity &amp; end hunger</h3><p>Our aim, in our own words.</p></div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
-    <h2 class="sec-title">Our Key Work Areas</h2>
-    <div class="cards4">
-<article class="work-card"><div class="card-top"><svg class="card-icon" viewBox="0 0 64 64"><circle cx="20" cy="20" r="6"/><circle cx="44" cy="20" r="6"/><path d="M8 48h48M14 48v-12M50 48V36M26 36h12v12"/></svg><div class="photo-slot scene-slot slot-sm" role="img" aria-label="Photo slot for food distribution"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg><span class="slot-label"><b>Free Food Distribution</b> [Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span></div></div><h3>Free Food Distribution</h3><p>Free food distribution for needy and deserving people in Youhanabad, Lahore.</p><a class="support-link" href="donate.html">Support This &rarr;</a></article>
-<article class="work-card"><div class="card-top"><svg class="card-icon" viewBox="0 0 64 64"><path d="M12 22l20-10 20 10v30H12zM32 12v40M12 34h40"/></svg><div class="photo-slot scene-slot slot-sm" role="img" aria-label="Photo slot for food distribution"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg><span class="slot-label"><b>Night Street Food Parcels</b> [Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span></div></div><h3>Night Street Food Parcels</h3><p>Night-time street distribution, with food parcels handed to women and children queuing.</p><a class="support-link" href="donate.html">Support This &rarr;</a></article>
-<article class="work-card"><div class="card-top"><svg class="card-icon" viewBox="0 0 64 64"><path d="M20 16h24l4 36H16zM24 16c0-5 3-8 8-8s8 3 8 8M32 26v16M32 30l-6-4M32 30l6-4M32 36l-6-4M32 36l6-4"/></svg><div class="photo-slot scene-slot slot-sm" role="img" aria-label="Photo slot for food distribution"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg><span class="slot-label"><b>Ramadan Food Distribution</b> [Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span></div></div><h3>Ramadan Food Distribution</h3><p>Food distribution in Ramadan to people of all religions in Youhanabad, Lahore.</p><a class="support-link" href="donate.html">Support This &rarr;</a></article>
-<article class="work-card"><div class="card-top"><svg class="card-icon" viewBox="0 0 64 64"><path d="M14 34c6 2 10 6 12 10l4 6M50 34c-6 2-10 6-12 10l-4 6M32 20a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><div class="photo-slot scene-slot slot-sm" role="img" aria-label="Photo slot for food distribution"><svg class="scene" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="120" fill="#3d3110"/><rect y="88" width="200" height="32" fill="#241c08"/><g fill="#d9a81c"><circle cx="42" cy="32" r="10"/><path d="M28 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#f0c94a"><circle cx="160" cy="32" r="10"/><path d="M146 90V56c0-9 6-14 14-14s14 5 14 14v34z"/></g><g fill="#8a6d1f"><circle cx="101" cy="36" r="9"/><path d="M88 90V58c0-8 6-13 13-13s13 5 13 13v32z"/></g><path d="M56 50h36l-7 11H63z" fill="#f0c94a"/><rect x="18" y="88" width="164" height="7" fill="#d9a81c"/><g fill="#fff2c4"><rect x="32" y="78" width="27" height="10" rx="2"/><rect x="86" y="78" width="27" height="10" rx="2"/><rect x="141" y="78" width="27" height="10" rx="2"/></g></svg><span class="slot-label"><b>Free Food For People In Need</b> [Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span></div></div><h3>Free Food For People In Need</h3><p>Ensuring free food reaches needy and deserving people, open to people of all religions.</p><a class="support-link" href="donate.html">Support This &rarr;</a></article>
+    <div class="section-head">
+      <p class="eyebrow">Our Work</p>
+      <h2>What We Do</h2>
+      <p>Four areas of one simple work: free food reaching people in need in Youhanabad, Lahore.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/milk-pour-day.jpg" alt="Milk being poured into a bag at a daytime food distribution">
+        <div class="card-body"><h3>Free Food Distribution</h3><p>Free food for needy and deserving people in Youhanabad, Lahore, open to people of all religions.</p><a class="card-link" href="work.html#free-food-distribution">See this work</a></div>
+      </article>
+      <article class="card">
+        <img src="assets/night-parcel-girl.jpg" alt="A food parcel being handed to a girl in a night street queue">
+        <div class="card-body"><h3>Night Street Food Parcels</h3><p>Night-time street distribution, with food parcels handed to women and children queuing.</p><a class="card-link" href="work.html#night-street-food-parcels">See this work</a></div>
+      </article>
+      <article class="card">
+        <div class="empty-state"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9C12 5 9 3 5 3c0 4 3 6 7 6zM12 9c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-4-3-6-7-6 0 4 3 6 7 6zM12 15c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><p>Food distribution in Youhanabad, Lahore</p></div>
+        <div class="card-body"><h3>Ramadan Food Distribution</h3><p>Food distribution in Ramadan to people of all religions.</p><a class="card-link" href="work.html#ramadan-food-distribution">See this work</a></div>
+      </article>
+      <article class="card">
+        <img src="assets/team-food-point.jpg" alt="The team at the V.I.P. Food Point with the food point van">
+        <div class="card-body"><h3>Free Food for People in Need</h3><p>From our food point in Youhanabad, free food reaches people in need across the area.</p><a class="card-link" href="work.html#free-food-for-people-in-need">See this work</a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section-white home-strip">
-  <div class="wrap center">
-    <h2 class="sec-title">Free Food In <span class="gold">Youhanabad, Lahore</span></h2>
-    <div class="divider"><span class="wheat-pair" aria-hidden="true"><svg class="wheat-art" viewBox="0 0 36 110" aria-hidden="true"><path d="M18 108 V40" stroke="#d9a81c" stroke-width="3" fill="none"/><g fill="#d9a81c"><ellipse cx="10" cy="30" rx="5" ry="11" transform="rotate(-28 10 30)"/><ellipse cx="26" cy="30" rx="5" ry="11" transform="rotate(28 26 30)"/><ellipse cx="10" cy="50" rx="5" ry="11" transform="rotate(-28 10 50)"/><ellipse cx="26" cy="50" rx="5" ry="11" transform="rotate(28 26 50)"/><ellipse cx="18" cy="15" rx="5" ry="12"/></g></svg><svg class="wheat-art" viewBox="0 0 36 110" aria-hidden="true"><path d="M18 108 V40" stroke="#d9a81c" stroke-width="3" fill="none"/><g fill="#d9a81c"><ellipse cx="10" cy="30" rx="5" ry="11" transform="rotate(-28 10 30)"/><ellipse cx="26" cy="30" rx="5" ry="11" transform="rotate(28 26 30)"/><ellipse cx="10" cy="50" rx="5" ry="11" transform="rotate(-28 10 50)"/><ellipse cx="26" cy="50" rx="5" ry="11" transform="rotate(28 26 50)"/><ellipse cx="18" cy="15" rx="5" ry="12"/></g></svg></span></div>
-    <div class="cards3">
-      <div class="stat-box" style="background:#111"><p>Free food for people in need<br>Youhanabad, Lahore</p></div>
-      <div class="stat-box" style="background:#111"><p>Open to people of all religions</p></div>
-      <div class="stat-box" style="background:#111"><p>Serve humanity &amp; end hunger</p></div>
+<section style="padding-top:0">
+  <div class="wrap two-col">
+    <img src="assets/day-queue-wide.jpg" alt="A long daytime queue of women, children and men holding food bags along a street">
+    <div>
+      <p class="eyebrow">About Us</p>
+      <h2>A Free Food Organisation in Youhanabad</h2>
+      <p>Qadar-e-Rizq is a free food organisation in Youhanabad, Lahore. Led by Chairman Simon Walter, the team serves free food to needy and deserving people, without discrimination.</p>
+      <p><a class="card-link" href="about.html">More about us</a></p>
     </div>
-    <p style="margin-top:18px"><a class="btn" href="donate.html">Donate Now</a> &nbsp; <a class="btn" href="contact.html" style="background:#111;color:#f0c94a">Call +92 321 4300144</a></p>
   </div>
 </section>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a class="brand" href="index.html"><img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo"><span class="brand-text"><b>Qadar-e-Rizq</b><span>Free Food Project</span></span></a>
-      <p style="margin-top:10px">Our mission is to serve humanity &amp; end hunger without any discrimination &amp; irrespective of cast, creed, religion &amp; color.</p>
-      <p style="margin-top:8px">Chairman: Simon Walter</p>
-    </div>
-    <div><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="work.html">Our Work</a></li><li><a href="donate.html">Donate</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li>Phone: <a href="tel:+923214300144">+92 321 4300144</a></li><li>Address: Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</li><li>Email: [Email - to be confirmed by Qadar-e-Rizq]</li><li><a href="https://www.facebook.com/teamYouhanabadfreefood" target="_blank" rel="noopener">Facebook - Free Food VIP Team Youhanabad</a></li><li><a href="#">Chat on WhatsApp</a><br><span class="note">[WhatsApp number to be confirmed - do not link to a number yet]</span></li></ul></div>
+
+<section class="mission">
+  <div class="wrap">
+    <span class="eyebrow">Our Mission</span>
+    <blockquote>&ldquo;Our mission is to serve humanity &amp; end hunger without any discrimination &amp; irrespective of cast, creed, religion &amp; color.&rdquo;</blockquote>
+    <p class="ref">Reference carried on our Facebook page: Matthew 25:35-40</p>
   </div>
-  <div class="wrap footer-bottom"><span>&copy; Qadar-e-Rizq. All Rights Reserved.</span><span>Crafted by ABIZ Global Services</span></div>
+</section>
+
+<div class="cta-band"><div class="wrap cta-in"><h2>Help put food in someone&rsquo;s hands</h2><div class="cta-actions"><a class="btn btn-dark" href="donate.html">Donate Now</a><a class="btn btn-outline" style="border-color:#171300;color:#171300" href="https://www.facebook.com/teamYouhanabadfreefood">Facebook</a><a class="btn btn-whatsapp" href="#">Chat on WhatsApp</a></div></div></div>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-chip"><img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo" style="height:42px;width:auto"></span>
+      <p>Qadar-e-Rizq is a free food organisation in Youhanabad, Lahore, serving free food to people in need.</p>
+      <p><a href="https://www.facebook.com/teamYouhanabadfreefood">Free Food VIP Team Youhanabad on Facebook</a></p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul class="foot-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="work.html">Our Work</a></li><li><a href="donate.html">Donate</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </div>
+    <div class="foot-contact">
+      <h3>Contact</h3>
+      <p>Phone: <a href="tel:+923214300144">+92 321 4300144</a></p>
+      <p>Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</p>
+      <p><a href="https://www.facebook.com/teamYouhanabadfreefood">See our work on Facebook</a></p>
+      <a class="btn btn-small btn-whatsapp" href="#">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="wrap foot-bar"><span>&copy; Qadar-e-Rizq - Free Food Project, Youhanabad, Lahore</span><span class="credit">Crafted by ABIZ Global Services</span></div>
 </footer>
+
+<div class="mobile-bar"><a href="tel:+923214300144">Call</a><a href="#">Chat on WhatsApp</a><a class="bar-donate" href="donate.html">Donate</a></div>
 <script src="script.js"></script>
 </body>
 </html>

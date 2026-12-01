@@ -3,22 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Work - Qadar-e-Rizq</title>
-<meta name="description" content="The work of Qadar-e-Rizq: free food distribution, night-time street distribution and Ramadan distribution in Youhanabad, Lahore.">
+<title>Our Work - Qadar-e-Rizq, Youhanabad, Lahore</title>
+<meta name="description" content="The work of Qadar-e-Rizq: free food distribution, night-time street food parcels and Ramadan food distribution in Youhanabad, Lahore.">
 <link rel="stylesheet" href="style.css">
-<style>
-/* Our Work page - true source Design-03-Our-Work.jpg (corrected file, 2026-11-30).
-   R1 fix V3-Work-R1-01: the U-14 arch/pattern removal left the hero sides empty;
-   both sides now carry dense neutral wheat-stalk panels at full hero height
-   (.hero-side in style.css). No arches, no religious shapes. */
-.work-card-h{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:center}
-.work-card-h .photo-slot{min-height:160px}
-.work-card-h h3{margin:0 6px 8px}
-.work-card-h p{margin:0 6px}
-.learn-btn{display:inline-block;margin:14px 6px 0;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:.85rem;font-weight:700;letter-spacing:.05em}
-.learn-btn:hover{background:rgba(212,175,55,.12);text-decoration:none}
-@media(max-width:640px){.work-card-h{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
 
@@ -26,87 +13,95 @@
   <div class="header-in">
     <a class="brand" href="index.html">
       <img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo">
-      <span><span class="brand-name">Qadar-e-Rizq</span></span>
+      <span class="brand-name">Qadar-e-Rizq</span>
     </a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
     <nav class="main-nav" aria-label="Main navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="work.html" class="active">Our Work</a></li>
-        <li><a href="donate.html" class="nav-donate">Donate</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="donate.html" class="btn-donate-head">Donate</a></li>
       </ul>
     </nav>
+    <div class="header-actions">
+      <a href="donate.html" class="btn-donate-head">Donate</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <section class="page-hero">
-  <div class="hero-side left" aria-hidden="true"><svg viewBox="0 0 235 260" preserveAspectRatio="xMidYMid slice"><defs><g id="ws"><path d="M12 258C8 190 12 100 24 14" stroke="#d4af37" stroke-width="2.5" fill="none"/><g fill="#d4af37"><path d="M14 190c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M16 150c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M19 110c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M17 198c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M19 156c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M22 116c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M24 14c7 10 7 22 0 32-7-10-7-22 0-32z"/></g></g></defs><use href="#ws" x="16"/><use href="#ws" x="58" opacity=".75"/><use href="#ws" x="100"/><use href="#ws" x="142" opacity=".75"/><use href="#ws" x="184"/></svg></div>
-  <div class="hero-side right" aria-hidden="true"><svg viewBox="0 0 235 260" preserveAspectRatio="xMidYMid slice"><defs><g id="ws2"><path d="M12 258C8 190 12 100 24 14" stroke="#d4af37" stroke-width="2.5" fill="none"/><g fill="#d4af37"><path d="M14 190c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M16 150c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M19 110c-12-2-20-10-23-20 12 2 20 10 23 20z"/><path d="M17 198c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M19 156c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M22 116c2-12 10-20 20-23-2 12-10 20-20 23z"/><path d="M24 14c7 10 7 22 0 32-7-10-7-22 0-32z"/></g></g></defs><use href="#ws2" x="16"/><use href="#ws2" x="58" opacity=".75"/><use href="#ws2" x="100"/><use href="#ws2" x="142" opacity=".75"/><use href="#ws2" x="184"/></svg></div>
+  <div class="wheat-corner tl"><svg viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="1"><path d="M6 94C12 58 28 30 56 8"/><path d="M20 64c-9-1-15-7-17-15 9 1 15 7 17 15zM28 47c-9-1-15-7-17-15 9 1 15 7 17 15zM40 31c-9-1-15-7-17-15 9 1 15 7 17 15zM24 70c1-9 7-15 15-17-1 9-7 15-15 17zM34 52c1-9 7-15 15-17-1 9-7 15-15 17zM46 36c1-9 7-15 15-17-1 9-7 15-15 17zM56 8c0 9-4 16-11 20 0-9 4-16 11-20z"/></svg></div>
+  <div class="wheat-corner tr"><svg viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="1"><path d="M6 94C12 58 28 30 56 8"/><path d="M20 64c-9-1-15-7-17-15 9 1 15 7 17 15zM28 47c-9-1-15-7-17-15 9 1 15 7 17 15zM40 31c-9-1-15-7-17-15 9 1 15 7 17 15zM24 70c1-9 7-15 15-17-1 9-7 15-15 17zM34 52c1-9 7-15 15-17-1 9-7 15-15 17zM46 36c1-9 7-15 15-17-1 9-7 15-15 17zM56 8c0 9-4 16-11 20 0-9 4-16 11-20z"/></svg></div>
+  <h1>Our Work</h1>
+  <p>Free food for needy and deserving people in Youhanabad, Lahore</p>
+</section>
+
+<div class="trust-strip">Since 24 March 2019 <span class="sep">&middot;</span> Led by Chairman Simon Walter <span class="sep">&middot;</span> Youhanabad, Lahore &nbsp;<a href="https://www.facebook.com/teamYouhanabadfreefood" target="_blank" rel="noopener">See our work on Facebook</a></div>
+
+<section class="section">
   <div class="wrap">
-    <h1>Our Work</h1>
-    <p>Nourishing Communities, Uplifting Lives - Striving for a hunger-free tomorrow in Lahore.</p>
+    <div class="work-rows">
+
+      <article class="work-row" id="free-food-distribution">
+        <div class="photo-frame"><img src="assets/milk-pour-elderly.jpg" alt="Milk poured into a bag held by an elderly woman at a daytime distribution in Youhanabad, Lahore"></div>
+        <div>
+          <div class="icon-line"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M3 13h18c0 4.2-3.8 7-9 7s-9-2.8-9-7z"/><path d="M8 10c0-2 2-2 2-4M14 10c0-2 2-2 2-4"/></svg></div>
+          <h2>Free Food Distribution</h2>
+          <p>Free food for needy and deserving people in Youhanabad, Lahore, open to people of all religions. Food is shared at the food point and on the street, so people in need can receive it with dignity.</p>
+        </div>
+      </article>
+
+      <article class="work-row" id="night-street-food-parcels">
+        <div class="photo-frame"><img src="assets/night-women-parcels.jpg" alt="Women holding food parcels during a night-time street distribution in Youhanabad, Lahore"></div>
+        <div>
+          <div class="icon-line"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M6 8h12l-1.2 12H7.2L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>
+          <h2>Night Street Food Parcels</h2>
+          <p>Night-time street distribution, with food parcels handed to women and children queuing. The team goes out onto the streets of Youhanabad, Lahore after dark, and parcels are handed directly to the people waiting there.</p>
+        </div>
+      </article>
+
+      <article class="work-row" id="ramadan-food-distribution">
+        <div class="empty-state" role="img" aria-label="Food distribution in Youhanabad, Lahore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M12 21V9M12 12c-3 0-4.5-2-5-5 3 0 4.5 2 5 5zM12 12c3 0 4.5-2 5-5-3 0-4.5 2-5 5zM12 17c-3 0-4.5-2-5-5 3 0 4.5 2 5 5zM12 17c3 0 4.5-2 5-5-3 0-4.5 2-5 5z"/></svg>
+          <p>Food distribution in Youhanabad, Lahore</p>
+        </div>
+        <div>
+          <div class="icon-line"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M12 20s-7-4.6-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.4-9 9-9 9z"/></svg></div>
+          <h2>Ramadan Food Distribution</h2>
+          <p>Food distribution in Ramadan to people of all religions in Youhanabad, Lahore. In Ramadan the organisation shares food with people in need, in line with its mission to serve without any discrimination.</p>
+        </div>
+      </article>
+
+      <article class="work-row" id="free-food-for-people-in-need">
+        <div class="photo-frame"><img src="assets/day-queue-wide.jpg" alt="A long daytime queue of women, children and men holding food bags along a street in Youhanabad, Lahore"></div>
+        <div>
+          <div class="icon-line"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M6 13V8M10 13V6M14 13V6M18 13V8"/><path d="M4 13c1 4.5 3.5 7 8 7s7-2.5 8-7"/></svg></div>
+          <h2>Free Food for People in Need</h2>
+          <p>Free food for people in need in Youhanabad, Lahore, open to people of all religions. Anyone in need can come forward and receive food, irrespective of cast, creed, religion and color.</p>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:20px">
+<section class="cta-band">
   <div class="wrap">
-    <div class="card-grid cols-2">
-      <article class="work-card work-card-h">
-        <div class="photo-slot">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#d4af37" stroke-width="2"><path d="M8 26h32c0 8-7 14-16 14S8 34 8 26z" fill="rgba(212,175,55,.15)"/><path d="M24 20V9M24 13c-4 0-6-2-7-5 4 0 6 2 7 5zM24 13c4 0 6-2 7-5-4 0-6 2-7 5z"/></svg>
-          <span>[Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span>
-        </div>
-        <div>
-          <h3>Free Food Distribution</h3>
-          <p>Free food distribution to needy and deserving people in Youhanabad, Lahore.</p>
-          <a class="learn-btn" href="work.html">Learn More -&gt;</a>
-        </div>
-      </article>
-      <article class="work-card work-card-h">
-        <div class="photo-slot">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#d4af37" stroke-width="2"><path d="M8 26h32c0 8-7 14-16 14S8 34 8 26z" fill="rgba(212,175,55,.15)"/><path d="M24 20V9M24 13c-4 0-6-2-7-5 4 0 6 2 7 5zM24 13c4 0 6-2 7-5-4 0-6 2-7 5z"/></svg>
-          <span>[Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span>
-        </div>
-        <div>
-          <h3>Night Street Food Parcels</h3>
-          <p>Night-time street distribution, with food parcels handed to women and children queuing.</p>
-          <a class="learn-btn" href="work.html">Learn More -&gt;</a>
-        </div>
-      </article>
-      <article class="work-card work-card-h">
-        <div class="photo-slot">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#d4af37" stroke-width="2"><path d="M6 8h12l-1.2 12H7.2L6 8zM9 8a3 3 0 0 1 6 0" transform="translate(12 10) scale(1.1)"/></svg>
-          <span>[Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span>
-        </div>
-        <div>
-          <h3>Ramadan Food Distribution</h3>
-          <p>Free food distribution to needy and deserving people in Youhanabad, Lahore, including food distribution in Ramadan to people of all religions.</p>
-          <a class="learn-btn" href="work.html">Learn More -&gt;</a>
-        </div>
-      </article>
-      <article class="work-card work-card-h">
-        <div class="photo-slot">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#d4af37" stroke-width="2"><path d="M24 40s-14-9.2-18-18a10 10 0 0 1 18-6 10 10 0 0 1 18 6c-4 8.8-18 18-18 18z" transform="translate(0 2) scale(0.95)"/></svg>
-          <span>[Photo of the organisation's work - file to be provided by Qadar-e-Rizq]</span>
-        </div>
-        <div>
-          <h3>Free Food for People in Need</h3>
-          <p>Free food for needy and deserving people in Youhanabad, Lahore, open to people of all religions.</p>
-          <a class="learn-btn" href="work.html">Learn More -&gt;</a>
-        </div>
-      </article>
+    <h2>Support This Work</h2>
+    <p>Donate by bank transfer, or talk to us first.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="donate.html">Donate Now</a>
+      <a class="btn btn-whatsapp" href="#">Chat on WhatsApp</a>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
-  <div class="wheat-corner bl"><svg viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="1"><path d="M6 94C12 58 28 30 56 8"/><path d="M20 64c-9-1-15-7-17-15 9 1 15 7 17 15zM28 47c-9-1-15-7-17-15 9 1 15 7 17 15zM40 31c-9-1-15-7-17-15 9 1 15 7 17 15zM24 70c1-9 7-15 15-17-1 9-7 15-15 17zM34 52c1-9 7-15 15-17-1 9-7 15-15 17zM46 36c1-9 7-15 15-17-1 9-7 15-15 17zM56 8c0 9-4 16-11 20 0-9 4-16 11-20z"/></svg></div>
-  <div class="wheat-corner br"><svg viewBox="0 0 100 100" fill="none" stroke="#d4af37" stroke-width="1"><path d="M6 94C12 58 28 30 56 8"/><path d="M20 64c-9-1-15-7-17-15 9 1 15 7 17 15zM28 47c-9-1-15-7-17-15 9 1 15 7 17 15zM40 31c-9-1-15-7-17-15 9 1 15 7 17 15zM24 70c1-9 7-15 15-17-1 9-7 15-15 17zM34 52c1-9 7-15 15-17-1 9-7 15-15 17zM46 36c1-9 7-15 15-17-1 9-7 15-15 17zM56 8c0 9-4 16-11 20 0-9 4-16 11-20z"/></svg></div>
   <div class="footer-in">
     <div>
       <div class="footer-brand">
@@ -132,16 +127,20 @@
       <ul>
         <li>Phone: <a href="tel:+923214300144">+92 321 4300144</a></li>
         <li>Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</li>
-        <li>Email: [Email - to be confirmed by Qadar-e-Rizq]</li>
       </ul>
       <p style="margin-top:14px"><a class="btn btn-whatsapp" href="#">Chat on WhatsApp</a></p>
-      <p class="whatsapp-note">[WhatsApp number to be confirmed - do not link to a number yet]</p>
     </div>
   </div>
   <div class="footer-bottom">
     &copy; Qadar-e-Rizq - All Rights Reserved &nbsp;|&nbsp; <span class="crafted">Crafted by ABIZ Global Services</span>
   </div>
 </footer>
+
+<div class="mobile-bar">
+  <a href="tel:+923214300144">Call</a>
+  <a href="#">Chat on WhatsApp</a>
+  <a href="donate.html" class="mb-donate">Donate</a>
+</div>
 
 <script src="script.js"></script>
 </body>

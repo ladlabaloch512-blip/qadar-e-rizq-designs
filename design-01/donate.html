@@ -7,67 +7,135 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
 
-<!-- Donate source header: dark emerald, gold logo directly on the dark
-     header (no white circle), and this page's own nav labels:
-     Home, Our Impact, Projects, Donate, Contact Us + Donate Now button. -->
-<header class="site-header dark">
+<header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="index.html">
       <img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo">
-      <span class="brand-text">
-        <span class="brand-name">Qadar-e-Rizq</span>
-        <span class="brand-sub">Free Food Project</span>
-      </span>
+      <span class="brand-text"><span class="brand-name">Qadar-e-Rizq</span><span class="brand-sub">Free Food Project</span></span>
     </a>
+    <a class="btn btn-gold header-donate-mobile" href="donate.html">Donate</a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" stroke="#c9a227" stroke-width="2.4" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="#c9a227" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="about.html">Our Impact</a>
-      <a href="work.html">Projects</a>
+      <a href="about.html">About Us</a>
+      <a href="work.html">Our Work</a>
       <a href="donate.html" class="active">Donate</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="donate.html" class="nav-donate">Donate Now</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="donate.html" class="btn btn-gold header-donate">Donate Now</a>
     </nav>
   </div>
 </header>
 
-<!-- Emerald body. U-14: the source's faint mandala corners are replaced
-     by the wheat-wreath motif at BOTH corners the source carries them:
-     top-right and bottom-left (.donate-main::before/::after). -->
-<section class="donate-main">
+<section class="page-hero">
   <div class="wrap">
-    <h1>Support Our Mission</h1>
-    <p class="lead">Your generosity helps us serve those in need.</p>
+    <div class="page-hero-in">
+      <h1>Donate</h1>
+      <p>Your bank transfer helps Qadar-e-Rizq share free food with needy and deserving people in Youhanabad, Lahore.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Bank details are filled from the BANK_DETAILS config in script.js.
-         In the WordPress build that config is a single admin setting the
-         client edits himself; it is never hardcoded (Fact Bank S-06 / U-01).
-         Compact ~525px box, thin gold rules extending left and right at
-         mid-height, and a clipboard/copy icon at the right edge of
-         EVERY row, as in the source. No heading inside the box. -->
-    <h2 style="color:var(--gold-soft);font-size:1.35rem;margin-bottom:.9rem">Donate by Bank Transfer</h2>
-    <div class="bank-wrap">
-      <div class="bank-box">
-        <div class="bank-row"><span class="row-text"><b>Bank Name:</b> <span data-bank="bankName">[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]</span></span><button class="copy-btn" type="button" aria-label="Copy bank name"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
-        <div class="bank-row"><span class="row-text"><b>Account Title:</b> <span data-bank="accountTitle">[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]</span></span><button class="copy-btn" type="button" aria-label="Copy account title"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
-        <div class="bank-row"><span class="row-text"><b>Account Number:</b> <span data-bank="accountNumber">[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]</span></span><button class="copy-btn" type="button" aria-label="Copy account number"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
-        <div class="bank-row"><span class="row-text"><b>IBAN:</b> <span data-bank="iban">[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]</span></span><button class="copy-btn" type="button" aria-label="Copy IBAN"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+<div class="trust-strip">
+  <div class="wrap trust-in">
+    <span>Since 24 March 2019</span><span class="dot" aria-hidden="true">&#183;</span>
+    <span>Led by Chairman Simon Walter</span><span class="dot" aria-hidden="true">&#183;</span>
+    <span>Youhanabad, Lahore</span><span class="dot" aria-hidden="true">&#183;</span>
+    <a href="https://www.facebook.com/teamYouhanabadfreefood">See our work on Facebook</a>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <p class="donate-steps-note">Step 1 of 3: note the bank details below and make your transfer from your own bank.</p>
+
+    <div class="bank-card">
+      <h2>Donate by Bank Transfer</h2>
+      <p class="bank-intro">Please use these details in your banking app or at your bank branch.</p>
+      <div class="bank-row">
+        <div class="bank-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M4 9v10M20 9v10M8 12v5M12 12v5M16 12v5M3 19h18"/></svg>Bank Name</div>
+        <div class="bank-value"><span class="empty-slot">&mdash;</span></div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M4 9v10M20 9v10M8 12v5M12 12v5M16 12v5M3 19h18"/></svg>Account Title</div>
+        <div class="bank-value"><span class="empty-slot">&mdash;</span></div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M4 9v10M20 9v10M8 12v5M12 12v5M16 12v5M3 19h18"/></svg>Account Number</div>
+        <div class="bank-value"><span class="empty-slot">&mdash;</span></div>
+      </div>
+      <div class="bank-row">
+        <div class="bank-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M4 9v10M20 9v10M8 12v5M12 12v5M16 12v5M3 19h18"/></svg>IBAN</div>
+        <div class="bank-value"><span class="empty-slot">&mdash;</span></div>
+      </div>
+      <p class="bank-final">Our bank details will be added here soon. To donate or to ask about donating, please call us on +92 321 4300144.</p>
+      <div class="bank-actions">
+        <button class="btn btn-green" id="print-details" type="button">Print these details</button>
       </div>
     </div>
 
-    <p class="bank-note">Our bank details will be added here soon. To donate or to ask about donating, please call us on +92 321 4300144.</p>
-
-    <p class="donate-line">Every contribution brings us closer to a hunger-free community.</p>
-
-    <div class="donate-cta">
-      <a class="btn btn-bright" href="contact.html">Support Free Food in Youhanabad, Lahore</a>
+    <div class="step-strip">
+      <h2>Made your transfer?</h2>
+      <p>Step 2 of 3: please call us so we can confirm your donation and thank you.</p>
+      <a class="btn btn-gold" href="tel:+923214300144">Call to Confirm Your Donation</a>
     </div>
 
-    <p class="donate-wa"><a href="#">Chat on WhatsApp</a><span class="wa-note">[WhatsApp number to be confirmed - do not link to a number yet]</span></p>
+    <div class="step-strip alt">
+      <h2>Prefer to talk first?</h2>
+      <p>Step 3 of 3: message us on WhatsApp and we will guide you through donating.</p>
+      <a class="btn btn-wa" href="#">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="wrap">
+    <p class="eyebrow">Common Questions</p>
+    <h2 class="section-title">Donation Questions</h2>
+    <p class="section-sub">Straight answers about giving to Qadar-e-Rizq.</p>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How do I donate?<span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>By bank transfer. The details will be added here soon, so to donate or to ask about donating, please call us on +92 321 4300144.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How do I confirm my donation?<span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>After your transfer, please call us on +92 321 4300144 so we can confirm your donation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can I donate goods?<span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Please call us on +92 321 4300144 to ask about donating goods.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can I pay by card?<span class="chev" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Card payments are not yet available. Bank transfer is the way to donate.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="facts-strip">
+      <div class="fact-block">
+        <svg viewBox="0 0 24 24"><path d="M4 13h16c0 4-3.6 7-8 7s-8-3-8-7z"/><path d="M2 13h20"/><path d="M12 9V6"/><path d="M9.5 3.5h5"/></svg>
+        <h3>Free food for people in need</h3>
+        <p>Youhanabad, Lahore</p>
+      </div>
+      <div class="fact-block">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.9-9.3-9.3A5.2 5.2 0 0 1 12 6.6a5.2 5.2 0 0 1 9.3 4.6c-1.8 4.4-9.3 9.3-9.3 9.3z"/></svg>
+        <h3>Open to people of all religions</h3>
+        <p>Without any discrimination</p>
+      </div>
+      <div class="fact-block">
+        <svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9C12 6.5 10.2 5 7.5 5c0 2.7 1.8 4 4.5 4z"/><path d="M12 9c0-2.5 1.8-4 4.5-4 0 2.7-1.8 4-4.5 4z"/><path d="M12 14c0-2.5-1.8-4-4.5-4 0 2.7 1.8 4 4.5 4z"/><path d="M12 14c0-2.5 1.8-4 4.5-4 0 2.7-1.8 4-4.5 4z"/></svg>
+        <h3>Serve humanity &amp; end hunger</h3>
+        <p>Our aim, in our own words</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -77,14 +145,9 @@
       <div>
         <div class="footer-brand">
           <img src="assets/qadar-e-rizq-logo-transparent.png" alt="Qadar-e-Rizq logo">
-          <h3 style="margin:0">Qadar-e-Rizq</h3>
+          <h3>Qadar-e-Rizq</h3>
         </div>
         <p>Free Food Project. A free food organisation in Youhanabad, Lahore, providing free food for needy and deserving people, open to people of all religions.</p>
-        <div class="social-row">
-          <a href="https://www.facebook.com/teamYouhanabadfreefood" aria-label="Qadar-e-Rizq on Facebook - Free Food VIP Team Youhanabad">
-            <svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
-          </a>
-        </div>
       </div>
       <div>
         <h3>Quick Links</h3>
@@ -98,13 +161,13 @@
         </ul>
       </div>
       <div>
-        <h3>Contact Us</h3>
+        <h3>Contact</h3>
         <ul>
           <li>Phone: <a href="tel:+923214300144">+92 321 4300144</a></li>
           <li>Address: Feroz pure road lahore Youhanabad Christ Church road., Lahore, Pakistan</li>
-          <li>Email: [Email - to be confirmed by Qadar-e-Rizq]</li>
           <li>Facebook: <a href="https://www.facebook.com/teamYouhanabadfreefood">Free Food VIP Team Youhanabad</a></li>
         </ul>
+        <a class="btn btn-wa footer-wa" href="#">Chat on WhatsApp</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -114,7 +177,25 @@
   </div>
 </footer>
 
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:+923214300144"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.3-.7 1.3-.7 1.6.1l.4 1c.1.4 0 .8-.3 1.1.8 1.3 1.7 2.1 3 2.8.3-.3.7-.4 1.1-.2l1 .5c.7.3.7 1.3 0 1.6-2.9 1.3-8-3.7-6.8-6.9z"/></svg>WhatsApp</a>
+  <a class="bar-donate" href="donate.html"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.9-9.3-9.3A5.2 5.2 0 0 1 12 6.6a5.2 5.2 0 0 1 9.3 4.6c-1.8 4.4-9.3 9.3-9.3 9.3z"/></svg>Donate</a>
+</nav>
+
+<div class="print-sheet" aria-hidden="true">
+  <h1>Qadar-e-Rizq</h1>
+  <p>Free Food Project, Youhanabad, Lahore</p>
+  <h2>Donate by Bank Transfer</h2>
+  <table>
+    <tr><td>Bank Name</td><td></td></tr>
+    <tr><td>Account Title</td><td></td></tr>
+    <tr><td>Account Number</td><td></td></tr>
+    <tr><td>IBAN</td><td></td></tr>
+  </table>
+  <p style="margin-top:14px">Phone: +92 321 4300144</p>
 </div>
+
 <script src="script.js"></script>
 </body>
 </html>

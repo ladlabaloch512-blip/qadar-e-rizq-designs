@@ -4,49 +4,18 @@
    BANK_DETAILS config
    In the WordPress build these values come from a single admin
    setting that Qadar-e-Rizq can view and change itself from the
-   WordPress admin panel (they are never hardcoded in page markup).
-   The Donate page rows below are filled from this object through
-   their data-bank attributes.
+   WordPress admin panel. This config is kept in script.js only and
+   is never rendered onto any page: while the values are unconfirmed,
+   the Donate page shows clean empty value slots instead.
 ------------------------------------------------------------------- */
 var BANK_DETAILS = {
-  bankName: "[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountTitle: "[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountNumber: "[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  iban: "[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]"
+  bankName: "",
+  accountTitle: "",
+  accountNumber: "",
+  iban: ""
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-
-  /* Fill Donate page bank rows from the BANK_DETAILS config */
-  document.querySelectorAll("[data-bank]").forEach(function (el) {
-    var key = el.getAttribute("data-bank");
-    if (BANK_DETAILS[key]) { el.textContent = BANK_DETAILS[key]; }
-  });
-
-  /* Donate page: copy buttons copy their bank row's value */
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var row = btn.closest(".bank-row");
-      var val = row ? row.querySelector(".bank-value") : null;
-      var text = val ? val.textContent.trim() : "";
-      if (!text) { return; }
-      function done() {
-        btn.style.background = "rgba(212,175,55,.45)";
-        setTimeout(function () { btn.style.background = ""; }, 1200);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, done);
-      } else {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
-        document.body.removeChild(ta);
-        done();
-      }
-    });
-  });
 
   /* Mobile navigation toggle */
   var toggle = document.querySelector(".nav-toggle");
@@ -58,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* Gallery filter (Gallery page) */
+  /* Gallery filter: work areas only (free food / night street) */
   var filterBtns = document.querySelectorAll(".filter-btn");
   var items = document.querySelectorAll(".gallery-item");
   if (filterBtns.length && items.length) {
@@ -75,7 +44,51 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* FAQ accordion (where present) */
+  /* Gallery lightbox: click to open large, arrows + keyboard, Esc closes */
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox && items.length) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCaption = lightbox.querySelector(".lb-caption");
+    var visible = function () {
+      return Array.prototype.filter.call(items, function (i) { return !i.hidden; });
+    };
+    var current = 0;
+    function show(idx) {
+      var list = visible();
+      if (!list.length) { return; }
+      current = ((idx % list.length) + list.length) % list.length;
+      var img = list[current].querySelector("img");
+      var cap = list[current].querySelector("figcaption");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = cap ? cap.textContent.trim() : "";
+    }
+    function openLb(item) {
+      var list = visible();
+      lightbox.classList.add("open");
+      show(list.indexOf(item));
+      document.body.style.overflow = "hidden";
+    }
+    function closeLb() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    items.forEach(function (item) {
+      item.addEventListener("click", function () { openLb(item); });
+    });
+    lightbox.querySelector(".lb-close").addEventListener("click", closeLb);
+    lightbox.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
+    lightbox.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) { closeLb(); } });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) { return; }
+      if (e.key === "Escape") { closeLb(); }
+      if (e.key === "ArrowLeft") { show(current - 1); }
+      if (e.key === "ArrowRight") { show(current + 1); }
+    });
+  }
+
+  /* FAQ accordion (Donate + Contact) */
   document.querySelectorAll(".faq-q").forEach(function (q) {
     q.addEventListener("click", function () {
       var item = q.closest(".faq-item");
@@ -83,6 +96,12 @@ document.addEventListener("DOMContentLoaded", function () {
       q.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
+
+  /* Print the bank details (Donate page) */
+  var printBtn = document.getElementById("print-details");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
 
   /* Contact form: client-side validation + success message (no backend) */
   var form = document.getElementById("contact-form");

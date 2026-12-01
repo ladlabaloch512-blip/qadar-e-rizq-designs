@@ -1,90 +1,150 @@
 /* Design 02 - Warm Sand Community - Qadar-e-Rizq
-   BANK_DETAILS: in the WordPress build these values come from a WordPress
-   admin panel setting that Qadar-e-Rizq can view and change itself.
-   They are NOT hardcoded real details - no real details have been provided yet. */
+   Bank details are a client-editable setting held in the BANK_DETAILS config
+   below. It is intentionally NOT rendered on the page: until real details are
+   entered, the Donate page shows the approved live-safe wording only. */
 var BANK_DETAILS = {
-  bankName: "[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountTitle: "[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountNumber: "[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  iban: "[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]"
+  bankName: "",
+  accountTitle: "",
+  accountNumber: "",
+  iban: ""
 };
 
-document.addEventListener("DOMContentLoaded", function () {
-  /* Fill bank detail rows from the BANK_DETAILS config (data-bank attributes) */
-  document.querySelectorAll("[data-bank]").forEach(function (el) {
-    var key = el.getAttribute("data-bank");
-    if (BANK_DETAILS[key]) el.textContent = BANK_DETAILS[key];
-  });
+(function () {
+  "use strict";
 
-  /* Mobile nav toggle */
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.querySelector(".main-nav");
+  /* Mobile navigation */
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("mainNav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
-    nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
-      });
+      }
     });
   }
 
-  /* Gallery filter */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var items = document.querySelectorAll(".gallery-item");
-  if (filterBtns.length && items.length) {
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-        btn.setAttribute("aria-pressed", "true");
-        var f = btn.getAttribute("data-filter");
-        items.forEach(function (item) {
-          var show = f === "all" || item.getAttribute("data-category") === f;
-          item.classList.toggle("hidden", !show);
-        });
-      });
-    });
+  /* Print the bank details card (Donate) */
+  var printBtn = document.getElementById("printDetails");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
   }
 
-  /* FAQ accordion (used if a page includes FAQ items) */
-  document.querySelectorAll(".faq-q").forEach(function (q) {
-    q.addEventListener("click", function () {
-      var item = q.closest(".faq-item");
-      var open = item.classList.toggle("open");
-      q.setAttribute("aria-expanded", open ? "true" : "false");
-      var a = item.querySelector(".faq-a");
-      if (a) a.style.display = open ? "block" : "none";
+  /* FAQ accordion (Donate) */
+  var faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    if (!btn || !panel) return;
+    btn.addEventListener("click", function () {
+      var isOpen = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      panel.style.maxHeight = isOpen ? panel.scrollHeight + "px" : "0px";
     });
   });
 
-  /* Contact form: client-side validation + success message (no backend) */
-  var form = document.getElementById("contact-form");
+  /* Gallery filters: All / Free Food Distribution (day) / Night Street Food Parcels (night) */
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var galleryItems = document.querySelectorAll(".gallery-item");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) {
+        var active = b === btn;
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+        b.classList.toggle("light", !active);
+      });
+      galleryItems.forEach(function (item) {
+        var show = f === "all" || item.getAttribute("data-cat") === f;
+        item.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  /* Gallery lightbox with arrow-key navigation (I-05) */
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox) {
+    var lbImg = document.getElementById("lbImg");
+    var lbCap = document.getElementById("lbCap");
+    var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+    var current = 0;
+
+    function visibleTiles() {
+      return tiles.filter(function (t) { return !t.closest(".gallery-item").classList.contains("hidden"); });
+    }
+    function show(tile) {
+      lbImg.src = tile.getAttribute("data-full");
+      lbImg.alt = tile.getAttribute("data-caption");
+      lbCap.textContent = tile.getAttribute("data-caption");
+    }
+    function step(dir) {
+      var vis = visibleTiles();
+      if (!vis.length) return;
+      var idx = vis.indexOf(tiles[current]);
+      idx = (idx + dir + vis.length) % vis.length;
+      current = tiles.indexOf(vis[idx]);
+      show(tiles[current]);
+    }
+    function open(tile) {
+      current = tiles.indexOf(tile);
+      show(tile);
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      document.getElementById("lbClose").focus();
+    }
+    function close() {
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+    }
+    tiles.forEach(function (tile) {
+      tile.addEventListener("click", function () { open(tile); });
+    });
+    document.getElementById("lbClose").addEventListener("click", close);
+    document.getElementById("lbPrev").addEventListener("click", function () { step(-1); });
+    document.getElementById("lbNext").addEventListener("click", function () { step(1); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+  }
+
+  /* Contact enquiry form: persistent labels, inline validation, success note */
+  var form = document.getElementById("enquiryForm");
   if (form) {
+    var fields = [
+      { input: "fName", error: "eName", msg: "Please tell us your name." },
+      { input: "fPhone", error: "ePhone", msg: "Please add a phone number so we can reply." },
+      { input: "fSubject", error: "eSubject", msg: "Please add a short subject." },
+      { input: "fMessage", error: "eMessage", msg: "Please write your message." }
+    ];
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = document.getElementById("cf-name");
-      var phone = document.getElementById("cf-phone");
-      var message = document.getElementById("cf-message");
       var ok = true;
-      function check(field, errId, test, msg) {
-        var err = document.getElementById(errId);
-        if (!test(field.value.trim())) { err.textContent = msg; ok = false; }
-        else { err.textContent = ""; }
-      }
-      check(name, "err-name", function (v) { return v.length >= 2; }, "Please enter your name.");
-      check(phone, "err-phone", function (v) { return /^[+0-9][0-9\s-]{6,}/.test(v) && v.length <= 20; }, "Please enter a valid phone number.");
-      check(message, "err-message", function (v) { return v.length >= 5; }, "Please write a short message.");
-      var success = document.getElementById("form-success");
+      fields.forEach(function (f) {
+        var input = document.getElementById(f.input);
+        var error = document.getElementById(f.error);
+        if (!input.value.trim()) {
+          error.textContent = f.msg;
+          ok = false;
+        } else {
+          error.textContent = "";
+        }
+      });
+      var success = document.getElementById("formSuccess");
       if (ok) {
         success.classList.add("show");
-        success.textContent = "Thank you, " + name.value.trim() + ". Your message has been noted. To reach us quickly, please call us on +92 321 4300144.";
-        form.reset();
+        form.querySelectorAll("input, textarea").forEach(function (el) { el.value = ""; });
       } else {
         success.classList.remove("show");
       }
     });
   }
-});
+})();

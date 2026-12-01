@@ -1,47 +1,6 @@
-/* Qadar-e-Rizq - Design 08 "Royal Green Editorial" - script.js
-   Mobile nav toggle + contact form client validation.
-   The Donate page has no gallery filter and no FAQ in the design pictures,
-   so neither is wired here. */
-
-/* ------------------------------------------------------------------
-   BANK_DETAILS config object.
-   In the WordPress build these four values are a WordPress admin
-   setting that Qadar-e-Rizq can view and change himself from the
-   admin panel (they are NOT hardcoded content). The Donate page
-   renders them from the data-bank attributes on its bank rows, which
-   are filled from this object, so porting to WordPress means feeding
-   the same fields from the admin setting instead.
-------------------------------------------------------------------- */
-var BANK_DETAILS = {
-  bankName: "[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountTitle: "[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountNumber: "[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  iban: "[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]"
-};
-
+/* Qadar-e-Rizq - Design 08 - script.js. BANK_DETAILS stays here only, unrendered (admin setting in WP build). */
+var BANK_DETAILS = { bankName: "", accountTitle: "", accountNumber: "", iban: "" };
 document.addEventListener("DOMContentLoaded", function () {
-  /* Fill the Donate page bank rows from BANK_DETAILS */
-  var bankMap = {
-    "data-bank-name": BANK_DETAILS.bankName,
-    "data-bank-title": BANK_DETAILS.accountTitle,
-    "data-bank-number": BANK_DETAILS.accountNumber,
-    "data-bank-iban": BANK_DETAILS.iban
-  };
-  Object.keys(bankMap).forEach(function (attr) {
-    var el = document.querySelector("[" + attr + "]");
-    if (el) { el.textContent = bankMap[attr]; }
-  });
-
-  /* Donate bank rows: copy buttons copy the row value */
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var row = btn.closest(".bank-row");
-      var val = row ? row.querySelector(".val") : null;
-      if (val && navigator.clipboard) { navigator.clipboard.writeText(val.textContent.trim()); }
-    });
-  });
-
-  /* Mobile nav toggle */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
   if (toggle && nav) {
@@ -49,46 +8,54 @@ document.addEventListener("DOMContentLoaded", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
+    nav.addEventListener("click", function (e) { if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
   }
-
-  /* Contact form: client-side validation + success message (no backend) */
+  /* FAQ accordion */
+  document.querySelectorAll(".faq-q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq-item"); var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  /* Gallery filters */
+  var pills = document.querySelectorAll(".filter-pill");
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      pills.forEach(function (p) { p.classList.remove("active"); });
+      pill.classList.add("active");
+      var f = pill.getAttribute("data-filter");
+      document.querySelectorAll(".g-item").forEach(function (item) {
+        item.hidden = !(f === "all" || item.getAttribute("data-cat") === f);
+      });
+    });
+  });
+  /* Gallery lightbox */
+  var lb = document.getElementById("lightbox");
+  if (lb) {
+    var lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+    var visible = function () { return Array.prototype.filter.call(document.querySelectorAll(".g-item"), function (i) { return !i.hidden; }); };
+    var idx = 0;
+    function show(i) { var items = visible(); if (!items.length) return; idx = (i + items.length) % items.length; var b = items[idx].querySelector(".g-open"); lbImg.src = b.getAttribute("data-full"); lbImg.alt = b.querySelector("img").alt; lbCap.textContent = b.getAttribute("data-caption"); }
+    document.querySelectorAll(".g-open").forEach(function (b) { b.addEventListener("click", function () { lb.hidden = false; show(visible().indexOf(b.closest(".g-item"))); }); });
+    lb.querySelector(".lb-close").addEventListener("click", function () { lb.hidden = true; });
+    lb.querySelector(".lb-next").addEventListener("click", function () { show(idx + 1); });
+    lb.querySelector(".lb-prev").addEventListener("click", function () { show(idx - 1); });
+    document.addEventListener("keydown", function (e) { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowRight") show(idx + 1); if (e.key === "ArrowLeft") show(idx - 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.hidden = true; });
+  }
+  /* Contact form validation */
   var form = document.getElementById("contact-form");
   if (form) {
     var success = document.getElementById("form-success");
-    function setInvalid(id, bad) {
-      var field = document.getElementById(id);
-      if (field) { field.closest(".field").classList.toggle("invalid", bad); }
-      return !bad;
-    }
+    function setInvalid(id, bad) { var f = document.getElementById(id); if (f) f.closest(".field").classList.toggle("invalid", bad); return !bad; }
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = document.getElementById("cf-name").value.trim();
-      var phone = document.getElementById("cf-phone").value.trim();
-      var email = document.getElementById("cf-email").value.trim();
-      var message = document.getElementById("cf-message").value.trim();
-      var ok = true;
-      ok = setInvalid("cf-name", name.length < 2) && ok;
-      ok = setInvalid("cf-phone", !/^\+?[0-9\s\-()]{7,20}$/.test(phone)) && ok;
-      ok = setInvalid("cf-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
-      ok = setInvalid("cf-message", message.length < 5) && ok;
-      if (ok) {
-        form.reset();
-        success.classList.add("show");
-        success.setAttribute("tabindex", "-1");
-        success.focus();
-      } else {
-        success.classList.remove("show");
-      }
+      e.preventDefault(); var ok = true;
+      ok = setInvalid("cf-name", document.getElementById("cf-name").value.trim().length < 2) && ok;
+      ok = setInvalid("cf-phone", !/^\+?[0-9\s\-()]{7,20}$/.test(document.getElementById("cf-phone").value.trim())) && ok;
+      ok = setInvalid("cf-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById("cf-email").value.trim())) && ok;
+      ok = setInvalid("cf-message", document.getElementById("cf-message").value.trim().length < 5) && ok;
+      if (ok) { form.reset(); success.classList.add("show"); } else { success.classList.remove("show"); }
     });
-    form.addEventListener("input", function (e) {
-      var wrap = e.target.closest(".field");
-      if (wrap) { wrap.classList.remove("invalid"); }
-    });
+    form.addEventListener("input", function (e) { var w = e.target.closest(".field"); if (w) w.classList.remove("invalid"); });
   }
 });

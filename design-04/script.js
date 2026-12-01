@@ -1,19 +1,7 @@
 // Design 04 - Clean White Minimal
-// BANK_DETAILS ports to a WordPress admin setting: in WordPress these values are
-// read from the Qadar-e-Rizq Site Settings admin panel (client-editable), never hardcoded in the theme.
-var BANK_DETAILS = {
-  bankName: "[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountTitle: "[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountNumber: "[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  iban: "[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]"
-};
+// BANK_DETAILS is a client-editable setting (WordPress admin). Values are NOT rendered on the site while empty.
+var BANK_DETAILS = { bankName: "", accountTitle: "", accountNumber: "", iban: "" };
 document.addEventListener('DOMContentLoaded', function () {
-  // Populate bank details from config into data-attribute slots
-  document.querySelectorAll('[data-bank]').forEach(function (el) {
-    var key = el.getAttribute('data-bank');
-    if (BANK_DETAILS[key]) el.textContent = BANK_DETAILS[key];
-  });
-  // Mobile nav toggle
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
   if (toggle && nav) {
@@ -35,11 +23,38 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
-  // FAQ accordion (if present)
+  // Gallery lightbox with keyboard navigation
+  var lb = document.getElementById('lightbox');
+  if (lb) {
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery-item .tile'));
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), cur = 0;
+    function visibleTiles() { return tiles.filter(function (t) { return t.closest('.gallery-item').style.display !== 'none'; }); }
+    function show(i) {
+      var vis = visibleTiles(); if (!vis.length) return;
+      cur = (i + vis.length) % vis.length;
+      lbImg.src = vis[cur].getAttribute('data-full');
+      lbImg.alt = vis[cur].querySelector('img').alt;
+      lbCap.textContent = vis[cur].getAttribute('data-caption');
+    }
+    tiles.forEach(function (t) { t.addEventListener('click', function () { lb.hidden = false; show(visibleTiles().indexOf(t)); }); });
+    function close() { lb.hidden = true; }
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  }
+  // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(function (q) {
     q.addEventListener('click', function () {
-      var a = q.nextElementSibling;
-      if (a) a.style.display = (a.style.display === 'block') ? 'none' : 'block';
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
   // Contact form validation + success (no backend)

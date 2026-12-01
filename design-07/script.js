@@ -3,36 +3,16 @@
 // BANK_DETAILS: Donate page bank details.
 // In production these values are NOT hardcoded in the site code - they port to a
 // WordPress admin setting that Qadar-e-Rizq can view and change itself at any time.
-// Until the client enters real details there, the approved placeholders below are shown.
+// This config is never rendered on the page; the Donate page shows the approved
+// live-safe empty treatment until real details are entered in that setting.
 var BANK_DETAILS = {
-  bankName: "[Bank name - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountTitle: "[Account title - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  accountNumber: "[Account number - to be added by Qadar-e-Rizq from the WordPress admin panel]",
-  iban: "[IBAN - to be added by Qadar-e-Rizq from the WordPress admin panel]"
+  bankName: "",
+  accountTitle: "",
+  accountNumber: "",
+  iban: ""
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Fill bank detail rows from the BANK_DETAILS config (data-bank attributes)
-  document.querySelectorAll("[data-bank]").forEach(function (el) {
-    var key = el.getAttribute("data-bank");
-    if (BANK_DETAILS[key]) el.textContent = BANK_DETAILS[key];
-  });
-
-  // Donate bank-row copy buttons: copy the row value to the clipboard
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var row = btn.closest(".bank-row");
-      var val = row ? row.querySelector(".val") : null;
-      if (!val) return;
-      var text = val.textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(function () {});
-      }
-      btn.setAttribute("aria-label", "Copied");
-      setTimeout(function () { btn.setAttribute("aria-label", "Copy"); }, 1500);
-    });
-  });
-
   // Mobile nav toggle
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
@@ -43,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Gallery filter
+  // Gallery filter - work areas only, all pills one style
   var filterBtns = document.querySelectorAll(".filter-btn");
   var galleryCards = document.querySelectorAll(".g-card");
   filterBtns.forEach(function (btn) {
@@ -57,15 +37,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // FAQ accordion (used if a page includes FAQ items)
+  // Gallery lightbox (I-05): click to open, arrows / Esc / close button
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox && galleryCards.length) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCap = lightbox.querySelector(".lb-cap");
+    var current = 0;
+    function visibleCards() {
+      return Array.prototype.filter.call(galleryCards, function (c) { return c.style.display !== "none"; });
+    }
+    function show(idx) {
+      var list = visibleCards();
+      if (!list.length) return;
+      current = ((idx % list.length) + list.length) % list.length;
+      var card = list[current];
+      lbImg.src = card.getAttribute("data-full");
+      lbImg.alt = card.getAttribute("data-caption");
+      lbCap.textContent = card.getAttribute("data-caption");
+      lightbox.classList.add("open");
+    }
+    function close() { lightbox.classList.remove("open"); }
+    galleryCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var list = visibleCards();
+        show(list.indexOf(card));
+      });
+    });
+    lightbox.querySelector(".lb-close").addEventListener("click", close);
+    lightbox.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
+    lightbox.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  }
+
+  // FAQ accordion
   document.querySelectorAll(".faq-q").forEach(function (q) {
     q.addEventListener("click", function () {
       var item = q.parentElement;
       var open = item.classList.toggle("open");
-      var ans = item.querySelector(".faq-a");
-      if (ans) ans.style.display = open ? "block" : "none";
+      q.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
+
+  // Print the bank details card (I-10)
+  var printBtn = document.getElementById("print-details");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
 
   // Contact form: client-side validation + success message (no backend)
   var form = document.getElementById("contact-form");
