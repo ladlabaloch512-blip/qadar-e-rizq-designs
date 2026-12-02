@@ -1,4 +1,7 @@
 // Design 04 - Clean White Minimal
+// Progressive enhancement flag: style.css hides closed FAQ answers only under
+// html.js, so every answer stays fully visible when JavaScript is off.
+document.documentElement.classList.add('js');
 // BANK_DETAILS is a client-editable setting (WordPress admin). Values are NOT rendered on the site while empty.
 var BANK_DETAILS = { bankName: "", accountTitle: "", accountNumber: "", iban: "" };
 document.addEventListener('DOMContentLoaded', function () {
