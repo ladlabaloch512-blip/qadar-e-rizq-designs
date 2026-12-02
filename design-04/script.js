@@ -23,10 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
-  // Gallery lightbox with keyboard navigation
+  // Lightbox with keyboard navigation - initialises on any page that has
+  // .tile[data-full] buttons plus a #lightbox element (Gallery page and the
+  // work detail pages). Pages without tiles or a lightbox are untouched.
   var lb = document.getElementById('lightbox');
   if (lb) {
-    var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery-item .tile'));
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile[data-full]'));
     var lbImg = null, lbCap = lb.querySelector('.lb-cap'), cur = 0;
     function ensureLbImg() {
       if (!lbImg) {
@@ -35,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
         lbCap.parentNode.insertBefore(lbImg, lbCap);
       }
     }
-    function visibleTiles() { return tiles.filter(function (t) { return t.closest('.gallery-item').style.display !== 'none'; }); }
+    function visibleTiles() { return tiles.filter(function (t) { var host = t.closest('figure') || t.parentNode; return !host || host.style.display !== 'none'; }); }
     function show(i) {
       var vis = visibleTiles(); if (!vis.length) return;
       cur = (i + vis.length) % vis.length;
