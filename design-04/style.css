@@ -9,7 +9,9 @@ a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
 .wrap.narrow{max-width:820px}
 h1,h2{font-family:Georgia,'Times New Roman',serif}
 .btn{display:inline-block;background:var(--green);color:#fff;padding:13px 32px;border-radius:8px;font-weight:700;border:1px solid var(--green);cursor:pointer;font:inherit}
-.btn:hover{background:var(--green-dark);text-decoration:none}
+.btn:hover{background:var(--green-dark);color:#fff;text-decoration:none}
+.btn-outline:hover{background:var(--green-dark);color:#fff}
+.btn:focus-visible,.nav-donate:focus-visible,.filters button:focus-visible,.faq-q:focus-visible{outline:3px solid rgba(14,122,92,.5);outline-offset:2px}
 .btn-outline{background:#fff;color:var(--green)}
 .btn-sm{padding:8px 18px;font-size:.9rem}
 .ic{width:34px;height:34px;color:var(--green);flex:none}
