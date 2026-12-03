@@ -295,3 +295,5 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
 .guide-block h3{font-size:1.15rem;color:var(--green-deep);margin-bottom:8px}
 .guide-block p{color:#333}
 .faq-intro{color:var(--muted);margin-bottom:24px}
+/* About rail balance (2026-12-03): wider top-anchored crops so the photo rail ends with the text column */
+.about-media .about-img{aspect-ratio:8/5;object-position:center top}
