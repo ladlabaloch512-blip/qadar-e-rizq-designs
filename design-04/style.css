@@ -186,6 +186,7 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
 @media(max-width:900px){
  .nav-toggle{display:block}
  .header-actions{display:flex}
+ .header-donate{display:none}
  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 24px;gap:14px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(0,0,0,.06)}
  .main-nav.open{display:flex}
  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
