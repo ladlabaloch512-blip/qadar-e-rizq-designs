@@ -109,4 +109,63 @@
       if (!lb.hidden && e.key === 'Escape') { e.stopPropagation(); fadeClose(); }
     }, true);
   }
+
+  /* ================= DESKTOP STRENGTHENING (2026-12-03) =================
+     Runs only on wide, hover-capable screens. Mobile behaviour is untouched. */
+  var desktopMq = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
+  if (desktopMq.matches) {
+
+    /* 2. Scroll-into-view fade-up for section blocks.
+       The pre-state class is added here, by JS, so no-JS pages are complete.
+       Safety: a sweep after 3.5s reveals anything the observer has not fired
+       on, and without IntersectionObserver everything is revealed at once. */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(
+      'h2, .card, .work-row, .support-band, .photo-break, .bank-card, ' +
+      '.step-strip, .chairman-card, .gallery-item, .faq-item'
+    ));
+    revealEls.forEach(function (el) {
+      el.classList.add('qr-reveal');
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) {
+        return c.classList && c.classList.contains('qr-reveal');
+      });
+      var idx = sibs.indexOf(el);
+      el.style.transitionDelay = Math.min(idx, 4) * 60 + 'ms';
+    });
+    function reveal(el) {
+      el.classList.add('qr-in');
+      setTimeout(function () { el.classList.remove('qr-reveal'); el.style.transitionDelay = ''; }, 1100);
+    }
+    if ('IntersectionObserver' in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { reveal(e.target); rio.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(function (el) { rio.observe(el); });
+      setTimeout(function () {
+        revealEls.forEach(function (el) { if (!el.classList.contains('qr-in')) reveal(el); });
+      }, 3500);
+    } else {
+      revealEls.forEach(reveal);
+    }
+
+    /* 4. Home hero photo parallax drift on scroll.
+       Uses the standalone `translate` property, which composes with (never
+       fights) the ken-burns `transform` animation already on the photo. */
+    var heroImg = document.querySelector('.hero-img');
+    if (heroImg && 'translate' in heroImg.style) {
+      var ticking = false;
+      function drift() {
+        ticking = false;
+        var y = window.scrollY || window.pageYOffset;
+        var hero = document.querySelector('.hero');
+        var limit = hero ? hero.offsetTop + hero.offsetHeight : 600;
+        if (y < limit) heroImg.style.translate = '0 ' + Math.min(18, Math.round(y * 0.05)) + 'px';
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(drift); }
+      }, { passive: true });
+      drift();
+    }
+  }
 })();

@@ -218,3 +218,79 @@ body.qr-anim .mobile-bar.qr-bar-in {
 .mobile-bar a:active {
   transform: scale(.97);
 }
+
+/* ================= DESKTOP STRENGTHENING (2026-12-03, Snow's desktop order) =================
+   Everything in this section is scoped to wide, hover-capable screens.
+   Mobile and tablet rendering and behaviour are exactly as before. */
+@keyframes qrLoadInTall {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  /* 1 + 5. Staggered entrance: Home hero and every inner page head */
+  .hero h1,
+  .page-head h1,
+  .head-title {
+    animation: qrLoadInTall .7s ease-out both;
+  }
+  .hero-sub,
+  .page-head p,
+  .head-lede {
+    animation: qrLoadInTall .7s ease-out .12s both;
+  }
+  .hero-actions {
+    animation: qrLoadInTall .7s ease-out .24s both;
+  }
+  .hero-img {
+    animation: qrLoadInPhoto .7s ease-out .18s both, qrKenBurns 26s ease-in-out .7s infinite alternate;
+  }
+  .detail-hero,
+  .empty-state.hero-state {
+    animation: qrLoadInPhoto .7s ease-out .15s both;
+  }
+  .mission-quote {
+    animation: qrLoadInTall .7s ease-out .3s both;
+  }
+
+  /* 3. Desktop hover life, more pronounced */
+  .btn:hover,
+  .nav-donate:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(11, 79, 58, .25);
+  }
+  .card:hover,
+  .work-row:hover,
+  .chairman-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 36px rgba(0, 0, 0, .11);
+  }
+  .card .card-img,
+  .work-media img {
+    transition: transform .5s ease;
+  }
+  .card:hover .card-img {
+    transform: scale(1.06);
+  }
+  .work-row:hover .work-media img {
+    transform: scale(1.05);
+  }
+  .gallery-item .tile:hover img,
+  .gallery-item .tile:focus-visible img {
+    transform: scale(1.07);
+  }
+  .photo-row figure:hover img {
+    transform: scale(1.04);
+  }
+
+  /* 2. Scroll-into-view fade-up. The .qr-reveal pre-state is set by anim.js,
+     and only on desktop, so with JavaScript off nothing is ever hidden. */
+  .qr-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .qr-reveal.qr-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .55s ease-out, transform .55s ease-out;
+  }
+}
