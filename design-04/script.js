@@ -26,6 +26,18 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+  // Gallery filter notes: show the text block that matches the active filter
+  var filterNotes = document.querySelectorAll('.filter-note');
+  if (filterBtns.length && filterNotes.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-filter');
+        filterNotes.forEach(function (note) {
+          note.hidden = note.getAttribute('data-note') !== f;
+        });
+      });
+    });
+  }
   // Lightbox with keyboard navigation - initialises on any page that has
   // .tile[data-full] buttons plus a #lightbox element (Gallery page and the
   // work detail pages). Pages without tiles or a lightbox are untouched.

@@ -273,3 +273,25 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #cfd8d2;b
  .cta .btn:last-of-type{margin-bottom:0}
  .support-band{padding:24px 20px}
 }
+
+/* Content expansion (FIX-CONTENT-EXPANSION, 2026-12-03) */
+.text-block h2{font-size:1.7rem;margin-bottom:12px;color:var(--green-deep)}
+.text-block p{margin-bottom:12px;color:#333}
+.text-block p:last-child{margin-bottom:0}
+.about-facts{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.chairman-card p{margin-bottom:10px}
+.donate-intro{margin-bottom:20px}
+.donate-intro p{color:#333;margin-bottom:12px}
+.donate-intro p:last-child{margin-bottom:0}
+.card-after{color:#333;margin-top:18px}
+.closing-card>p{margin-top:16px}
+.gallery-intro{max-width:760px;margin:0 auto 22px;text-align:center}
+.gallery-intro p{color:var(--muted);margin-bottom:10px}
+.gallery-intro p:last-child{margin-bottom:0}
+.filter-notes{margin-bottom:22px}
+.filter-note{max-width:760px;margin:0 auto;text-align:center;color:var(--muted)}
+.filter-note[hidden]{display:none}
+.guide-block{margin-top:28px}
+.guide-block h3{font-size:1.15rem;color:var(--green-deep);margin-bottom:8px}
+.guide-block p{color:#333}
+.faq-intro{color:var(--muted);margin-bottom:24px}
