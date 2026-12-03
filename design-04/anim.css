@@ -202,21 +202,38 @@ h2.qr-head.qr-in::after,
   transform: scale(.995);
 }
 
-/* ---------- 5. Sticky mobile action bar: slides in after hero, away near footer ---------- */
-/* No-JS: bar keeps its stock position (visible). anim.js adds .qr-anim to <body> first,
-   which parks the bar below the viewport until .qr-bar-in is applied on scroll. */
-body.qr-anim .mobile-bar {
-  transform: translateY(110%);
-  transition: transform .32s ease-out;
-}
-body.qr-anim .mobile-bar.qr-bar-in {
-  transform: translateY(0);
-}
+/* ---------- 5. Sticky mobile action bar: TRULY STICKY (Snow's order, 2026-12-03) ---------- */
+/* The bar has NO scroll behaviour in this layer: no slide-in, no slide-away, no transform.
+   It is simply always fixed in place by style.css, from page load to footer.
+   Only the tap feedback on its links remains. */
 .mobile-bar a {
   transition: background-color .25s ease, transform .15s ease;
 }
 .mobile-bar a:active {
   transform: scale(.97);
+}
+
+/* ---------- 6b. Mobile hamburger menu: smooth open/close (anim layer only) ----------
+   The build toggles .open on .main-nav (script.js). Below 900px the panel is kept
+   rendered but faded/slid out instead of display:none, so the toggle animates.
+   With JavaScript off the panel stays hidden exactly as the stock build leaves it,
+   and the menu links remain reachable through the footer, as today. */
+@media (max-width: 900px) {
+  .main-nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .main-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity .25s ease, transform .25s ease;
+  }
 }
 
 /* ================= DESKTOP STRENGTHENING (2026-12-03, Snow's desktop order) =================

@@ -6,18 +6,12 @@
   document.body.classList.add('qr-anim');
 
   /* ---------- 6. Header shadow on scroll ---------- */
+  /* The mobile bar has NO scroll behaviour (Snow's order, 2026-12-03): it is
+     always fixed in place by style.css and is never touched here. */
   var header = document.querySelector('.site-header');
-  var bar = document.querySelector('.mobile-bar');
-  var hero = document.querySelector('.hero') || document.querySelector('.page-head');
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle('qr-scrolled', y > 8);
-    /* ---------- 5. Mobile bar: in after the hero, away near the footer ---------- */
-    if (bar) {
-      var heroBottom = hero ? (hero.offsetTop + hero.offsetHeight) : 320;
-      var nearFooter = (window.innerHeight + y) > (document.documentElement.scrollHeight - 420);
-      bar.classList.toggle('qr-bar-in', y > heroBottom - 120 && !nearFooter);
-    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
